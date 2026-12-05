@@ -18,11 +18,11 @@ fieldset{border:0;padding:0;margin:.65rem 0;min-inline-size:0}legend{padding:0;f
 dialog{width:min(36rem,calc(100% - 1rem));border:2px solid var(--navy);border-radius:.85rem;padding:.7rem;max-height:92dvh;overflow:auto;color:#102533;background:#fff}dialog::backdrop{background:#021319da}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.modal-head h2{margin:0}.modal-card{font-size:clamp(1.04rem,5.3vw,1.5rem);font-weight:680;line-height:1.55;background:white;color:#091820;white-space:pre-wrap;overflow-wrap:anywhere;margin:.55rem 0;padding:.15rem}.modal-actions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}.modal-actions .notice{margin:0}.status-empty{font-size:.87rem;color:var(--sub)}summary{min-height:44px;align-content:center;font-weight:740;cursor:pointer}[hidden]{display:none!important}
 @media(min-width:580px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-grid{grid-template-columns:1.2fr 1fr 1fr}.wide{grid-column:1/-1}.panel{padding:1rem 1.15rem}}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.modal-card{overflow:auto;overscroll-behavior:contain}.modal-actions{border-top:1px solid var(--line);padding-top:.35rem;background:#fff}
-@media(print){header,.static,#intake,.dock,.tabs,.actions,details,footer,.notice,#guide,dialog{display:none!important}body{background:white;padding:0}#output,#japanese{display:block!important}.panel,.cardtext{border:0;padding:0;color:black}}
+@media(print){header,.static,#intake,.dock,.tabs,.actions,details,footer,.notice,#guide,#callCard,dialog{display:none!important}body{background:white;padding:0}#output,#japanese{display:block!important}.panel,.cardtext{border:0;padding:0;color:black}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><h1>Japan Dental Bridge</h1><span class="chip">Offline · v0.1</span></div><p>Describe your dental problem. Show the dentist a Japanese card.</p></div></header>
+<header><div class="wrap"><div class="brand"><h1>Japan Dental Bridge</h1><span class="chip">Offline · v0.2</span></div><p>Describe your dental problem. Show the dentist a Japanese card.</p></div></header>
 <main class="wrap">
 <p class="static">Trouble breathing or unable to swallow saliva? <a href="tel:119">Call 119 now</a>. Don’t wait to fill in the form.</p>
 <noscript><p>Turn on JavaScript to build the card, or show your symptoms to reception directly. In an emergency, call 119.</p></noscript>
@@ -51,6 +51,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 <div class="tabs" aria-label="Choose an output">
 <button id="openGuide" class="btn" type="button" aria-pressed="true" aria-controls="guide">English guide</button>
 <button id="openCard" class="btn" type="button" aria-pressed="false" aria-controls="japanese">Japanese card</button>
+<button id="openCall" class="btn" type="button" aria-pressed="false" aria-controls="callCard">Call request card</button>
 </div>
 <section id="guide" aria-label="English visit guide"></section>
 <section id="japanese" aria-label="Japanese intake summary" hidden>
@@ -59,9 +60,15 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 <div class="actions"><button type="button" id="expand" class="btn primary">Show to Dentist / Reception</button><button type="button" id="copy" class="btn">Copy Japanese</button></div>
 <p id="copyStatus" class="notice" role="status"></p>
 </section>
+<section id="callCard" aria-label="Japanese phone request" hidden>
+<p class="fine">Show this to hotel staff or someone who can call in Japanese. It leaves out medication, allergies and other private details. This tool does not place calls or book appointments.</p>
+<pre id="callJP" class="cardtext" lang="ja" tabindex="0"></pre>
+<div class="actions"><button type="button" id="expandCall" class="btn primary">Show call request</button><button type="button" id="copyCall" class="btn">Copy call request</button></div>
+<p id="callStatus" class="notice" role="status"></p>
+</section>
 </section>
 <details class="panel"><summary>Medical, insurance and visitor sources</summary><ul class="guide-list" id="sources"></ul></details>
-<details class="panel"><summary>View transformation rules (JSON)</summary><p class="fine">This is the rule set, not your answers.</p><pre id="viewRules" class="json" tabindex="0"></pre></details>
+<details class="panel"><summary>View transformation rules (JSON)</summary><p class="fine">This is the rule set, not your answers. <a href="./japan-dental-bridge-v0.2.json">Rules JSON (v0.2)</a> · <a href="./japan-dental-bridge-v0.1.json">Legacy v0.1 JSON</a>.</p><pre id="viewRules" class="json" tabindex="0"></pre></details>
 <footer class="fine">No account, tracking, or submission. This page keeps answers in memory only; clearing or reloading removes them. Copying puts the card on your device clipboard. This is a communication aid, not a diagnosis or emergency clearance.</footer>
 </main>
 <div class="dock"><div class="wrap"><button id="show" class="btn primary" type="button">Show to Dentist / Reception <span class="jp" lang="ja">日本語</span></button></div></div>
@@ -70,7 +77,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 <div class="modal-actions"><button type="button" class="btn" id="copyBig">Copy Japanese</button><span id="bigStatus" class="notice" role="status"></span></div>
 </dialog>
 <script type="application/json" id="rules">{
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "dataset": "japan_dental_bridge",
   "content_review_date_jst": "2026-12-05",
   "purpose": "Offline English-to-Japanese dental intake aid. Not triage clearance, diagnosis, medical advice, booking, or a fee quote.",
@@ -81,7 +88,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
     "clipboard": "user_initiated",
     "free_text": "not translated; line breaks and control characters normalized to spaces; do not add identifying details"
   },
-  "unknown_policy": "Unanswered is not no. Use 未回答 for unanswered; preserve unsure or not applicable. Do not infer a symptom from another answer or infer Japanese health coverage from travel insurance.",
+  "unknown_policy": "Unanswered is not no. Use 未回答 for unanswered; preserve unsure or not applicable. Do not infer a symptom from another answer or infer Japanese health coverage from travel insurance. For painkiller_6h, both an empty response and Not sure are shown as 不明.",
   "option_sets": {
     "onset": [
       [
@@ -241,6 +248,23 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
         "Discuss options first",
         "診察のうえ、治療の選択肢を相談したい。"
       ]
+    ],
+    "painkiller_6h": [
+      [
+        "yes",
+        "Yes",
+        "あり"
+      ],
+      [
+        "no",
+        "No",
+        "なし"
+      ],
+      [
+        "unknown",
+        "Not sure",
+        "不明"
+      ]
     ]
   },
   "complaints": {
@@ -307,6 +331,13 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
     {
       "id": "medication",
       "ja_label": "服用中の薬"
+    },
+    {
+      "id": "painkiller_6h",
+      "en_label": "Painkiller taken in the last 6 hours?",
+      "ja_label": "直近6時間以内の鎮痛剤服用",
+      "option_set": "painkiller_6h",
+      "unanswered_ja": "不明"
     },
     {
       "id": "pregnancy",
@@ -536,6 +567,67 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
       "label": "Published clinic fee example (not a recommendation or quote)",
       "url": "https://mkoralcare.jp/en/fees.html"
     }
+  },
+  "call_request_card": {
+    "included_fields": [
+      "complaint",
+      "urgency",
+      "stay",
+      "goal"
+    ],
+    "excluded_fields": [
+      "notes",
+      "allergy",
+      "medication",
+      "painkiller_6h",
+      "pregnancy",
+      "insurance"
+    ],
+    "urgency_behavior": {
+      "emergency": {
+        "heading_ja": "救急車を呼んでください（119）",
+        "request_ja": "緊急です。歯科医院の予約ではなく、今すぐ119番に電話し、救急車を呼んでください。",
+        "reason_ja": "息がしづらい、または唾液が飲み込めません。"
+      },
+      "urgent_swallowing": {
+        "heading_ja": "病院の救急外来・歯科口腔外科への受診のお願い",
+        "request_ja": "飲み込みにくい症状があります。通常の歯科予約を待たず、今すぐ病院の救急外来または歯科口腔外科に行けるようお手伝いいただけますか。息がしづらい、または唾液が飲み込めない場合は119番に電話してください。"
+      },
+      "urgent_infection": {
+        "heading_ja": "本日中の病院受診について電話確認のお願い",
+        "request_ja": "顔の腫れ、または発熱があります。通常の歯科予約ではなく、本日中に受診できる病院の歯科口腔外科または救急外来を電話で確認していただけますか。腫れが急に広がる場合は救急外来へ、息がしづらい、または唾液が飲み込めない場合は119番に電話してください。"
+      },
+      "dentist_today": {
+        "heading_ja": "お電話での歯科予約のお願い",
+        "request_ja": "近くの歯科医院へお電話で、急な歯の症状を本日できるだけ早く診ていただけるか、空いている時間を確認していただけませんか。"
+      },
+      "arrange_visit": {
+        "heading_ja": "お電話での歯科予約のお願い",
+        "request_ja": "近くの歯科医院へお電話で、本日受診できるか、難しければ最も早く受診できる日時を確認していただけませんか。"
+      },
+      "unknown_flags": {
+        "heading_ja": "お電話での歯科受診の相談",
+        "request_ja": "緊急症状について一部わからない、または未回答の項目があります。近くの歯科医院へお電話で、受診先と受診時期を相談していただけませんか。"
+      }
+    },
+    "opening_ja": "日本語で電話するのが難しいため、歯科の受診を手伝っていただけないでしょうか。",
+    "closing_ja": "詳しい問診カード（日本語）は別画面にあります。",
+    "complaint_unanswered_ja": "未入力",
+    "stay_ja": {
+      "resident": "日本在住",
+      "unknown": "不明",
+      "today": "本日まで",
+      "days": "あと{days}日"
+    },
+    "goal_ja": {
+      "temporary": "応急処置のみ希望",
+      "definitive": "可能なら原因に対する治療を希望",
+      "discuss": "診察のうえ相談を希望",
+      "unknown": "未選択"
+    }
+  },
+  "compatibility": {
+    "v0_1_json": "Archived at the previous URL; use japan-dental-bridge-v0.2.json with this interface."
   }
 }</script>
 <script>
@@ -557,6 +649,7 @@ const defs=[
  ['flags','fever','Fever?',opts('redflag')],
  ['medical','allergy','Drug allergies?',opts('medical')],
  ['medical','medication','Taking any medication?',opts('medical')],
+ ['medical','painkiller_6h',rules.fields.find(x=>x.id==='painkiller_6h').en_label,opts('painkiller_6h')],
  ['medical','pregnancy','Pregnant or possibly pregnant?',opts('pregnancy')],
  ['trip','insurance','Insurance in Japan',opts('insurance')],
  ['trip','goal','What do you want today?',opts('goal')]
@@ -595,6 +688,7 @@ function japanese(v,u){
  '嚥下困難：'+ja('swallowing')+'　呼吸困難・唾液嚥下不能：'+ja('airway'),
  '薬剤アレルギー：'+ja('allergy'),
  '服用中の薬：'+ja('medication')+'　妊娠：'+ja('pregnancy'),
+ '直近6時間以内の鎮痛剤服用：'+(texts.painkiller_6h[v.painkiller_6h]??'不明'),
  '日本滞在残り：'+days,
  '保険：'+ja('insurance'),
  '本日の希望：'+ja('goal')
@@ -602,6 +696,16 @@ function japanese(v,u){
  if(u.ja)out.splice(1,0,'【緊急症状】'+u.ja);
  if(v.notes)out.push('服薬名・アレルギー・既往歴等（本人記載・原文）：'+v.notes);
  return out.join('\n');
+}
+function callRequest(v,u){
+ const conf=rules.call_request_card, c=conf.urgency_behavior[u.id]??conf.urgency_behavior.unknown_flags;
+ const header='【'+c.heading_ja+'】';
+ if(u.id==='emergency')return [header,c.request_ja,c.reason_ja,conf.closing_ja].join('\n\n');
+ const complaint=texts.complaint[v.complaint]??conf.complaint_unanswered_ja;
+ const stay=v.stay==='resident'?conf.stay_ja.resident:v.stay===null?conf.stay_ja.unknown:v.stay===0?conf.stay_ja.today:conf.stay_ja.days.replace('{days}',String(v.stay));
+ const context=['主訴：'+complaint,'滞在：'+stay,'本日の希望：'+(conf.goal_ja[v.goal]??conf.goal_ja.unknown)].join('\n');
+ const urgent=['urgent_swallowing','urgent_infection'].includes(u.id);
+ return [header,...(urgent?[c.request_ja,context]:[conf.opening_ja,context,c.request_ja]),conf.closing_ja].join('\n\n');
 }
 function urgencyBox(u){
  const b=node('div',null,'guidance');
@@ -621,7 +725,7 @@ function renderGuide(v,u){
  }
  const c=rules.complaints[v.complaint];
  sec(c?'What to expect · '+c.en:'What to expect',c?.flow??'Your dentist will assess the problem first and explain what can be done at this visit.');
- sec('Book and plan follow-up',rules.journey.booking+' '+rules.journey.visits);
+ if(!['emergency','urgent_swallowing','urgent_infection'].includes(u.id))sec('Book and plan follow-up',rules.journey.booking+' '+rules.journey.visits);
  sec('Cost, insurance and payment',rules.journey.fees_short+' '+rules.journey.payment);
  guide.append(node('p',rules.journey.insurance[v.insurance]??rules.journey.insurance.unknown));
  if(v.goal==='temporary')guide.append(node('p','Ask what you should tell your dentist back home and what changes mean you should seek help sooner.'));
@@ -631,11 +735,12 @@ function renderGuide(v,u){
  for(const t of rules.journey.bring)ul.append(node('li',t));
  guide.append(ul,external('Find medical help in Japan (JNTO)',rules.sources.jnto.url));
 }
-function mode(jp){
- $('openGuide').setAttribute('aria-pressed',String(!jp));$('openCard').setAttribute('aria-pressed',String(jp));
- $('guide').hidden=jp;$('japanese').hidden=!jp;
+function mode(which){
+ for(const [key,button,panel] of [['guide','openGuide','guide'],['intake','openCard','japanese'],['call','openCall','callCard']]){
+  $(button).setAttribute('aria-pressed',String(which===key));$(panel).hidden=which!==key;
+ }
 }
-let lastNotice='',lastFocus=null;
+let lastNotice='',lastFocus=null,modalMode='intake';
 function render(){
  const v=br(),u=urgency(v);
  const flagged=['emergency','urgent_swallowing','urgent_infection'].includes(u.id);
@@ -645,36 +750,38 @@ function render(){
    lastNotice=newNotice;
  }
  $('stay').disabled=$('resident').checked;
- const text=japanese(v,u);$('jp').textContent=text;$('bigJP').textContent=text;
+ const text=japanese(v,u),call=callRequest(v,u);$('jp').textContent=text;$('callJP').textContent=call;$('bigJP').textContent=modalMode==='call'?call:text;
  renderGuide(v,u);
- return {v,u,text};
+ if(d.open)$('modalTitle').textContent=modalMode==='call'?rules.call_request_card.urgency_behavior[u.id].heading_ja:'歯科初診・問診サマリー';
+ return {v,u,text,call};
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();});
 $('form').addEventListener('input',render);
 $('form').addEventListener('change',render);
 $('build').addEventListener('click',()=>{
- render();mode(false);$('output').focus({preventScroll:true});$('output').scrollIntoView({block:'start'});
+ render();mode('guide');$('output').focus({preventScroll:true});$('output').scrollIntoView({block:'start'});
 });
 const d=$('dialog');
-for(const id of ['show','expand'])$(id).addEventListener('click',()=>{lastFocus=document.activeElement;$('bigStatus').textContent='';render();d.showModal();});
+for(const [id,kind] of [['show','intake'],['expand','intake'],['expandCall','call']])$(id).addEventListener('click',()=>{lastFocus=document.activeElement;modalMode=kind;$('bigStatus').textContent='';$('copyBig').textContent=kind==='call'?'Copy call request':'Copy Japanese';const {u}=render();$('modalTitle').textContent=kind==='call'?rules.call_request_card.urgency_behavior[u.id].heading_ja:'歯科初診・問診サマリー';d.showModal();});
 d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();d.close();});
 d.addEventListener('close',()=>lastFocus?.focus());
 $('clear').addEventListener('click',()=>{
- $('form').reset();$('copyStatus').textContent='';$('bigStatus').textContent='';mode(false);
+ $('form').reset();$('copyStatus').textContent='';$('callStatus').textContent='';$('bigStatus').textContent='';mode('guide');
  render();$('complaint').focus();
 });
-for(const [id,next] of [['openGuide',false],['openCard',true]])$(id).addEventListener('click',()=>mode(next));
-async function copy(status,pre){
- const {text}=render();
+for(const [id,next] of [['openGuide','guide'],['openCard','intake'],['openCall','call']])$(id).addEventListener('click',()=>mode(next));
+async function copy(status,pre,kind='intake'){
+ const result=render(),text=kind==='call'?result.call:result.text;
+ const copied=kind==='call'?'Copied. Share only with someone helping you get care.':'Copied. Share only with your care team.';
  try{
-  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);status.textContent='Copied. Share only with your care team.';return;}
+  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);status.textContent=copied;return;}
  }catch{}
  const host=d.open?d:document.body,t=node('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;opacity:0;left:0;top:0;font-size:16px';host.append(t);
  const previous=document.activeElement;
  t.focus();t.select();t.setSelectionRange(0,text.length);
  let ok=false;try{ok=document.execCommand('copy');}catch{}
  t.remove();previous?.focus();
- if(ok)status.textContent='Copied. Share only with your care team.';
+ if(ok)status.textContent=copied;
  else{
   pre.focus();const range=document.createRange();range.selectNodeContents(pre);const sel=getSelection();
   sel?.removeAllRanges();sel?.addRange(range);
@@ -682,7 +789,8 @@ async function copy(status,pre){
  }
 }
 $('copy').addEventListener('click',()=>copy($('copyStatus'),$('jp')));
-$('copyBig').addEventListener('click',()=>copy($('bigStatus'),$('bigJP')));
+$('copyCall').addEventListener('click',()=>copy($('callStatus'),$('callJP'),'call'));
+$('copyBig').addEventListener('click',()=>copy($('bigStatus'),$('bigJP'),modalMode));
 $('viewRules').textContent=JSON.stringify(rules,null,2);
 for(const s of Object.values(rules.sources)){const li=node('li');li.append(external(s.label,s.url));$('sources').append(li);}
 $('form').reset();render();
