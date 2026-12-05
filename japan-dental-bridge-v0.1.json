@@ -1,0 +1,469 @@
+{
+  "schema_version": "0.1",
+  "dataset": "japan_dental_bridge",
+  "content_review_date_jst": "2026-12-05",
+  "purpose": "Offline English-to-Japanese dental intake aid. Not triage clearance, diagnosis, medical advice, booking, or a fee quote.",
+  "privacy": {
+    "storage": "memory_only",
+    "analytics": false,
+    "network_for_user_inputs": false,
+    "clipboard": "user_initiated",
+    "free_text": "not translated; line breaks and control characters normalized to spaces; do not add identifying details"
+  },
+  "unknown_policy": "Unanswered is not no. Use 未回答 for unanswered; preserve unsure or not applicable. Do not infer a symptom from another answer or infer Japanese health coverage from travel insurance.",
+  "option_sets": {
+    "onset": [
+      [
+        "today",
+        "Today",
+        "本日"
+      ],
+      [
+        "yesterday",
+        "Yesterday",
+        "昨日"
+      ],
+      [
+        "two_three",
+        "2–3 days ago",
+        "2〜3日前"
+      ],
+      [
+        "four_six",
+        "4–6 days ago",
+        "4〜6日前"
+      ],
+      [
+        "week_plus",
+        "A week ago or longer",
+        "1週間以上前"
+      ],
+      [
+        "unknown",
+        "Not sure",
+        "不明"
+      ]
+    ],
+    "pain": [
+      [
+        "none",
+        "None",
+        "なし"
+      ],
+      [
+        "mild",
+        "Mild",
+        "軽度"
+      ],
+      [
+        "moderate",
+        "Moderate",
+        "中等度"
+      ],
+      [
+        "severe",
+        "Severe",
+        "強い"
+      ]
+    ],
+    "redflag": [
+      [
+        "yes",
+        "Yes",
+        "あり"
+      ],
+      [
+        "no",
+        "No",
+        "なし"
+      ],
+      [
+        "unknown",
+        "Not sure",
+        "不明"
+      ]
+    ],
+    "medical": [
+      [
+        "yes",
+        "Yes",
+        "あり"
+      ],
+      [
+        "no",
+        "No",
+        "なし"
+      ],
+      [
+        "unknown",
+        "Not sure",
+        "不明"
+      ],
+      [
+        "skip",
+        "Prefer not to say",
+        "回答を控える"
+      ]
+    ],
+    "pregnancy": [
+      [
+        "yes",
+        "Yes",
+        "妊娠中"
+      ],
+      [
+        "possible",
+        "Possible / not sure",
+        "妊娠の可能性あり／不明"
+      ],
+      [
+        "no",
+        "No",
+        "妊娠していない"
+      ],
+      [
+        "na",
+        "Not applicable",
+        "該当なし"
+      ],
+      [
+        "skip",
+        "Prefer not to say",
+        "回答を控える"
+      ]
+    ],
+    "insurance": [
+      [
+        "none",
+        "No Japanese or travel insurance",
+        "日本の公的医療保険なし・旅行保険なし"
+      ],
+      [
+        "travel",
+        "Travel insurance only",
+        "日本の公的医療保険なし・旅行保険あり（補償未確認）"
+      ],
+      [
+        "japan",
+        "Japanese public health insurance",
+        "日本の公的医療保険あり（資格確認は受付で）"
+      ],
+      [
+        "unknown",
+        "Not sure",
+        "不明（受付で確認希望）"
+      ]
+    ],
+    "goal": [
+      [
+        "temporary",
+        "Urgent care only; finish treatment at home",
+        "本日は応急処置のみ希望。帰国後に治療継続予定。"
+      ],
+      [
+        "definitive",
+        "Start treatment in Japan if possible",
+        "可能なら日本で原因に対する治療を希望。日程・費用は診察後に相談。"
+      ],
+      [
+        "discuss",
+        "Discuss options first",
+        "診察のうえ、治療の選択肢を相談したい。"
+      ]
+    ]
+  },
+  "complaints": {
+    "severe_toothache": {
+      "en": "Severe toothache",
+      "ja": "強い歯痛",
+      "flow": "The dentist can examine the tooth and take an X-ray if needed. Ask what can be done to relieve the pain today and what would need another visit."
+    },
+    "sensitivity": {
+      "en": "Mild pain or sensitivity",
+      "ja": "軽い歯痛・しみる症状",
+      "flow": "Tell the dentist what triggers the pain and how long it lasts. They can examine the area and explain whether tests, treatment, or follow-up are needed."
+    },
+    "lost_restoration": {
+      "en": "Filling or crown came off",
+      "ja": "詰め物・被せ物の脱離",
+      "flow": "Bring the filling or crown if you have it. The dentist will check whether it can be reused or whether the tooth needs temporary protection or a new restoration."
+    },
+    "gum_issue": {
+      "en": "Swollen or bleeding gums",
+      "ja": "歯肉の腫れ・出血",
+      "flow": "The dentist will check the area and advise on treatment or referral. If swelling reaches your face or you develop a fever, use the urgent-care advice above."
+    },
+    "injury": {
+      "en": "Chipped tooth or injury",
+      "ja": "歯の破折・外傷",
+      "flow": "If the injury just happened, call an urgent dental service now, especially for a loose, displaced or knocked-out tooth. Bring any broken piece if you have it. For a major head or face injury or bleeding that will not stop, seek emergency care."
+    }
+  },
+  "fields": [
+    {
+      "id": "complaint",
+      "required_for_complete_card": true,
+      "ja_label": "主訴"
+    },
+    {
+      "id": "onset",
+      "ja_label": "発症時期"
+    },
+    {
+      "id": "pain",
+      "ja_label": "痛みの程度"
+    },
+    {
+      "id": "swelling",
+      "ja_label": "顔の腫れ"
+    },
+    {
+      "id": "fever",
+      "ja_label": "発熱"
+    },
+    {
+      "id": "swallowing",
+      "ja_label": "嚥下困難"
+    },
+    {
+      "id": "airway",
+      "ja_label": "呼吸困難・唾液嚥下不能"
+    },
+    {
+      "id": "allergy",
+      "ja_label": "薬剤アレルギー"
+    },
+    {
+      "id": "medication",
+      "ja_label": "服用中の薬"
+    },
+    {
+      "id": "pregnancy",
+      "ja_label": "妊娠"
+    },
+    {
+      "id": "notes",
+      "ja_label": "服薬名・アレルギー・既往歴等（本人記載・原文）",
+      "max_chars": 240
+    },
+    {
+      "id": "stay",
+      "ja_label": "日本滞在残り",
+      "unit": "days",
+      "min": 0,
+      "max": 999,
+      "additional_value": "resident"
+    },
+    {
+      "id": "insurance",
+      "ja_label": "保険"
+    },
+    {
+      "id": "goal",
+      "ja_label": "本日の希望"
+    }
+  ],
+  "urgency_rules": [
+    {
+      "id": "emergency",
+      "if_any": [
+        {
+          "field": "airway",
+          "in": [
+            "yes"
+          ]
+        }
+      ],
+      "en_title": "Call 119 now",
+      "en": "If you have trouble breathing or cannot swallow your saliva, call 119 for an ambulance in Japan now. Do not wait for a dental appointment or finish this form.",
+      "ja": "呼吸困難または唾液が飲み込めないとの申告あり。119番の案内を表示。",
+      "tel": "119",
+      "source_ids": [
+        "tfd",
+        "oral"
+      ]
+    },
+    {
+      "id": "urgent_swallowing",
+      "if_any": [
+        {
+          "field": "swallowing",
+          "in": [
+            "yes"
+          ]
+        }
+      ],
+      "en_title": "Seek hospital care now",
+      "en": "Difficulty swallowing with a dental problem needs urgent assessment. Go to a hospital emergency department or hospital oral surgery service now. If breathing becomes difficult or you cannot swallow your saliva, call 119.",
+      "ja": "嚥下困難の申告あり。病院救急外来または歯科口腔外科への早急な相談を案内。",
+      "source_ids": [
+        "oral",
+        "hospital"
+      ]
+    },
+    {
+      "id": "urgent_infection",
+      "if_any": [
+        {
+          "field": "swelling",
+          "in": [
+            "yes"
+          ]
+        },
+        {
+          "field": "fever",
+          "in": [
+            "yes"
+          ]
+        }
+      ],
+      "en_title": "Get assessed today",
+      "en": "Facial swelling or fever with a dental problem needs same-day assessment. Call a hospital oral surgery service or emergency department for advice. If swelling is spreading quickly, or you become very unwell, go to an emergency department now. For breathing trouble or inability to swallow saliva, call 119.",
+      "ja": "顔の腫れまたは発熱の申告あり。当日中の評価を案内。",
+      "source_ids": [
+        "oral",
+        "hospital",
+        "tfd"
+      ]
+    },
+    {
+      "id": "dentist_today",
+      "if_any": [
+        {
+          "field": "complaint",
+          "in": [
+            "severe_toothache",
+            "injury"
+          ]
+        },
+        {
+          "field": "pain",
+          "in": [
+            "severe"
+          ]
+        }
+      ],
+      "en_title": "Contact an urgent dentist today",
+      "en": "Call an urgent dental clinic now and describe the pain or injury. Do not wait for a routine slot if a tooth was knocked out or moved. If you have trouble breathing or cannot swallow saliva, call 119.",
+      "source_ids": [
+        "oda",
+        "trauma",
+        "tfd"
+      ]
+    },
+    {
+      "id": "unknown_flags",
+      "if_any": [
+        {
+          "field": "airway",
+          "in": [
+            "",
+            "unknown"
+          ]
+        },
+        {
+          "field": "swallowing",
+          "in": [
+            "",
+            "unknown"
+          ]
+        },
+        {
+          "field": "swelling",
+          "in": [
+            "",
+            "unknown"
+          ]
+        },
+        {
+          "field": "fever",
+          "in": [
+            "",
+            "unknown"
+          ]
+        }
+      ],
+      "en_title": "Safety questions incomplete",
+      "en": "An empty or unsure answer does not rule out a warning sign. If you’re unsure or symptoms are getting worse, tell the clinic or get urgent medical advice. If you have trouble breathing or cannot swallow saliva, call 119.",
+      "source_ids": [
+        "hospital",
+        "tfd"
+      ]
+    },
+    {
+      "id": "arrange_visit",
+      "if_any": [],
+      "en_title": "Arrange a dental visit",
+      "en": "Contact a dental clinic for an appointment. These answers do not rule out an emergency. Get urgent help if you develop facial swelling, fever, trouble swallowing, or rapidly worsening symptoms.",
+      "source_ids": [
+        "oda",
+        "hospital"
+      ]
+    }
+  ],
+  "journey": {
+    "booking": "Call or book online before you go. Many dental clinics work by appointment; walk-ins may wait or be turned away. Ask about same-day urgent care and English support when you book.",
+    "visits": "Plan for assessment first and treatment in stages. Around 30 minutes is a planning example, not a national standard. A first visit may focus on urgent care rather than completing treatment; ask about follow-up before you leave Japan.",
+    "visits_evidence": "local_workflow_heuristic",
+    "fees_short": "Without Japanese public health insurance, you normally pay the clinic’s full self-pay price. For planning only, simple care can cost several thousand yen to the low tens of thousands at some clinics. An exam, X-ray and urgent treatment can exceed ¥20,000. This is not a nationwide tariff or a cap.",
+    "fees_evidence": "illustrative only; no nationwide range, cap, or clinic quote",
+    "payment": "Ask for an estimate in yen, what it includes, and whether cards are accepted. Some clinics are cash-only. Bring cash or confirm another payment method.",
+    "insurance": {
+      "japan": "For care covered by Japanese public insurance, many working-age adults normally pay 30%. Other rates and exclusions apply. Bring valid proof of coverage, such as an insurance-enabled My Number Card or a certificate of eligibility.",
+      "travel": "Travel insurance is not Japanese public health insurance. Check whether emergency dental care is covered, whether prior approval is required, and whether you pay first. Keep the itemized bill and receipt.",
+      "none": "Ask for the self-pay total before treatment if your condition allows. Ask what is included and what would cost extra at follow-up.",
+      "unknown": "Tell reception that your coverage is unclear and ask what documentation and payment will be needed."
+    },
+    "bring": [
+      "Passport or photo ID if requested",
+      "Proof of Japanese coverage or travel-insurance details, if applicable",
+      "A medication and allergy list, or photos of medication labels",
+      "Any detached crown, filling or broken piece you have"
+    ],
+    "source_ids": [
+      "oda",
+      "mhlw",
+      "jnto",
+      "tokyo",
+      "example_fee"
+    ]
+  },
+  "sources": {
+    "tfd": {
+      "label": "Tokyo Fire Department · When to call 119",
+      "url": "https://www.tfd.metro.tokyo.lg.jp/hp-kyuuimuka/en_guide/common/pdf/english.pdf#page=1"
+    },
+    "oral": {
+      "label": "Japanese Society of Oral and Maxillofacial Surgeons · Dental infection guidance (Japanese)",
+      "url": "https://www.jsoms.or.jp/medical/wp-content/uploads/abb17c75c7d3f505eff895b5803bfd33.pdf#page=20"
+    },
+    "hospital": {
+      "label": "Chigasaki Tokushukai Hospital · Oral and facial inflammation (Japanese)",
+      "url": "https://www.chigasakitokushukai.jp/department/dental_oral/inflammation/"
+    },
+    "trauma": {
+      "label": "Endodontic Center of Japan · Dental injury and prompt assessment (Japanese)",
+      "url": "https://www.ecj.or.jp/q%E6%AD%AF%E3%82%92%E8%BB%A2%E5%80%92%E3%81%A7%E6%89%93%E3%81%A1%E3%81%A4%E3%81%91%E3%80%81%E6%8A%98%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E7%97%9B%E3%81%BF%E3%82%82%E3%81%82%E3%82%8B%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8C%E3%80%81%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8C%E3%81%B0%E8%89%AF%E3%81%84%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%81%8B%EF%BC%9F/"
+    },
+    "oda": {
+      "label": "Osaka Dental Association · Dental care FAQ",
+      "url": "https://www.oda.or.jp/foreigner/english/"
+    },
+    "mhlw": {
+      "label": "Ministry of Health, Labour and Welfare · Insurance verification",
+      "url": "https://www.mhlw.go.jp/content/12400000/001406614.pdf#page=3"
+    },
+    "jnto": {
+      "label": "Japan National Tourism Organization · Medical help and facility search",
+      "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html"
+    },
+    "tokyo": {
+      "label": "Tokyo Metropolitan Government · Care and payment in Japan",
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info_eng/"
+    },
+    "example_fee": {
+      "label": "Published clinic fee example (not a recommendation or quote)",
+      "url": "https://mkoralcare.jp/en/fees.html"
+    }
+  }
+}
