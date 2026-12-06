@@ -543,13 +543,16 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
       "document_fee_example",
       "dental_school_intake",
       "dental_school_language",
-      "tokyo_holiday_dental"
+      "tokyo_holiday_dental",
+      "shibuya_holiday_dental",
+      "shinjuku_duty_dental",
+      "sapporo_night_dental"
     ],
     "local_access": {
       "language": "In practice, dental clinics fall into four broad groups: (1) clinics that may decline a visit because they cannot communicate safely; (2) clinics that get by with basic English; (3) clinics that use a translation device or app, where a Japanese symptom card is especially useful; and (4) clinics that offer fluent English and can be found through a search. The middle two are common in local practice. An English-speaking clinic may not be nearby or have a same-day slot.",
       "university_hospitals": "Dental school hospitals are worth checking if a private clinic cannot help with communication. Some have dedicated language support, but same-day care is not guaranteed. Check whether you need a referral, an appointment, an interpreter, or advance arrangements if you lack Japanese public insurance.",
       "phone": "An English-only call can break down at reception. Ask a hotel concierge or interpreter to call first and explain your symptoms; arrange for an interpreter to speak by phone at reception; or bring one. If none is available, use a translation app or device and show a Japanese symptom card. Call ahead, even for a same-day visit. Some clinics will see walk-ins if a slot is open, but you may have to wait or be referred elsewhere.",
-      "holiday": "On Sundays and public holidays, check the local municipal or dental association rota for urgent dental care and call before going. Dedicated multilingual staff are not typical. In local practice, a publicly arranged duty clinic may be less likely to turn you away for language alone, but acceptance, hours, and interpreter support are not guaranteed. These clinics provide urgent care, not necessarily definitive treatment.",
+      "holiday": "In Japan, municipal urgent dental care typically works like this: the city or ward arranges the service through its local dental association, and member dentists staff it. Other arrangements exist but are uncommon in local practice. Depending on the district, you may be sent to a dedicated public or dental-association clinic staffed by dentists on rotation, or to a member dentist’s own clinic serving as the designated duty clinic that day. Some districts offer daytime care only on Sundays and public holidays; others also have evening or nighttime hours. Dedicated multilingual staff are not usually available. In our local experience, these public services are much less likely than an unplanned visit to a private clinic to turn someone away solely because of a language barrier, but care and language support are not guaranteed. Check the local roster for the date, address and intake hours, and call before going. Expect urgent care, not necessarily definitive treatment.",
       "evidence": "Tokyo dentist’s field observations, not a survey or a guarantee of language support, acceptance, or same-day care."
     }
   },
@@ -609,6 +612,18 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
     "tokyo_holiday_dental": {
       "label": "Tokyo Dental Association · Sunday and holiday emergency dental services (Japanese)",
       "url": "https://www.tokyo-da.org/holiday"
+    },
+    "shibuya_holiday_dental": {
+      "label": "Shibuya City · Dedicated holiday clinic and rotating duty clinics (Japanese)",
+      "url": "https://www.city.shibuya.tokyo.jp/kenko/iryo-kenko/kenko/yakan_shinryo.html"
+    },
+    "shinjuku_duty_dental": {
+      "label": "Shinjuku Dental Association · Member clinics taking turns on holidays (Japanese)",
+      "url": "https://shin-shi.or.jp/archives/58"
+    },
+    "sapporo_night_dental": {
+      "label": "City of Sapporo · Example of nighttime emergency dental care (Japanese)",
+      "url": "https://www.city.sapporo.jp/s045/5299.html"
     }
   },
   "call_request_card": {
@@ -774,7 +789,7 @@ function renderGuide(v,u){
    guide.append(node('p',a.university_hospitals));
    sec('Phone booking and walk-ins',a.phone);
    sec('What one visit can cover',rules.journey.visits);
-   sec('Sunday and holiday urgent dental care',a.holiday);
+   sec('Sunday, holiday and nighttime urgent dental care',a.holiday);
    guide.append(node('p',a.evidence));
  }
  sec('Cost, insurance and payment',rules.journey.fees_short+' '+rules.journey.payment);
