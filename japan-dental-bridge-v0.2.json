@@ -429,12 +429,12 @@
     "booking": "Call or book online before you go. Many dental clinics work by appointment; walk-ins may wait or be turned away. Ask about same-day urgent care and English support when you book.",
     "visits": "Plan for assessment first and treatment in stages. Around 30 minutes is a planning example, not a national standard. A first visit may focus on urgent care rather than completing treatment; ask about follow-up before you leave Japan.",
     "visits_evidence": "local_workflow_heuristic",
-    "fees_short": "Without Japanese public health insurance, you normally pay the clinic’s full self-pay price. For planning only, simple care can cost several thousand yen to the low tens of thousands at some clinics. An exam, X-ray and urgent treatment can exceed ¥20,000. This is not a nationwide tariff or a cap.",
-    "fees_evidence": "illustrative only; no nationwide range, cap, or clinic quote",
-    "payment": "Ask for an estimate in yen, what it includes, and whether cards are accepted. Some clinics are cash-only. Bring cash or confirm another payment method.",
+    "fees_short": "If you do not have Japanese public health insurance, you normally pay the clinic’s full private (self-pay) price. Some clinics offer only selected elective treatments on a self-pay basis and do not accept routine or urgent self-pay visits. Ask before you go. Clinics that accept self-pay patients set their own prices: they may use a clinic-specific fee list, charge 100% (1.0×) of Japan’s public insurance fee schedule, or charge a multiplier such as 150%–200% (1.5–2.0×). A minor visit can cost several thousand yen to ¥10,000 or more. An exam, X-ray and urgent treatment together can exceed ¥20,000, depending on the clinic and how it prices care.",
+    "fees_evidence": "Illustrative examples only, not a national tariff, price cap, or quote. Check availability and the clinic’s own fees.",
+    "payment": "Before treatment, confirm the estimated total in Japanese yen (JPY), what it includes, and whether cards are accepted. Some clinics are cash-only.",
     "insurance": {
       "japan": "For care covered by Japanese public insurance, many working-age adults normally pay 30%. Other rates and exclusions apply. Bring valid proof of coverage, such as an insurance-enabled My Number Card or a certificate of eligibility.",
-      "travel": "Travel insurance is not Japanese public health insurance. Check whether emergency dental care is covered, whether prior approval is required, and whether you pay first. Keep the itemized bill and receipt.",
+      "travel": "Travel insurance is not Japanese public health insurance. Check whether emergency dental care is covered, whether prior approval is required, and whether you pay first. Keep the itemized bill and receipt. Ask the clinic in advance if it can complete your insurer’s claim form, especially if the form is in English. Not all clinics offer this service. If the clinic can prepare it, ask about the separate document or certificate fee: it may add several thousand yen or more to the treatment bill.",
       "none": "Ask for the self-pay total before treatment if your condition allows. Ask what is included and what would cost extra at follow-up.",
       "unknown": "Tell reception that your coverage is unclear and ask what documentation and payment will be needed."
     },
@@ -449,7 +449,9 @@
       "mhlw",
       "jnto",
       "tokyo",
-      "example_fee"
+      "example_fee",
+      "visitor_pricing",
+      "document_fee_example"
     ]
   },
   "sources": {
@@ -488,6 +490,14 @@
     "example_fee": {
       "label": "Published clinic fee example (not a recommendation or quote)",
       "url": "https://mkoralcare.jp/en/fees.html"
+    },
+    "visitor_pricing": {
+      "label": "Ministry of Health, Labour and Welfare · How providers set private prices for overseas visitors (Japanese)",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_08838.html"
+    },
+    "document_fee_example": {
+      "label": "Published dental paperwork fees · External forms and English certificates (Japanese; example only)",
+      "url": "https://www.hnd-aile.com/clinic/price/"
     }
   },
   "call_request_card": {
