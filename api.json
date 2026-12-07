@@ -355,6 +355,222 @@
           "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
         ]
       }
+    },
+    {
+      "id": "bite-check-use-back-teeth",
+      "category": "visit_preparation",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Bite checks: close the way you normally do",
+        "ja": "前歯の治療でも、噛み合わせの確認は普段どおりに"
+      },
+      "common_misconception": {
+        "en": "During front-tooth treatment, 'bite down' means touching the edges of your front teeth together, and you should only tap the red articulating paper very lightly.",
+        "ja": "前歯を治療している時に「噛んでください」と言われたら前歯の先同士を合わせるものだと思っている。また、赤い紙はそっと軽く触れればよい。"
+      },
+      "actual_reality": {
+        "en": "When checking your everyday bite, the dentist usually wants you to close the way you normally do, not deliberately line up the edges of your front teeth. The colored strip marks contact points; it does not measure the height of a filling. The dentist may ask for a different movement to check other contacts.",
+        "ja": "普段の噛み合わせを確認する際は、前歯の先をわざと合わせず、いつもの位置で噛みます。赤や青の咬合紙は歯が当たる場所を示すもので、詰め物の高さを直接測るものではありません。別の当たり方を確認するため、あごを動かすよう指示されることもあります。"
+      },
+      "actionable_guidance": {
+        "en": "Close naturally and follow the dentist’s instructions for how to tap or move your jaw. Do not force it or bite through pain; tell the dentist if it hurts.",
+        "ja": "普段どおりに噛み、噛む強さやあごの動かし方は歯科医師の指示に従ってください。無理に強く噛まず、痛む場合は伝えましょう。"
+      },
+      "ai_agent_guidance": "For a routine bite check, suggest closing naturally rather than pushing the front teeth edge to edge. Follow clinician instructions for force and jaw movement.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "dont-lick-tooth-and-mouth-opening",
+      "category": "visit_preparation",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "During treatment: leave the tooth alone and open comfortably",
+        "ja": "治療中に歯をなめない理由と、無理のない口の開け方"
+      },
+      "common_misconception": {
+        "en": "Checking a freshly drilled tooth with your tongue is harmless, and you must force your mouth open to 100% the entire time.",
+        "ja": "削った歯の感触が気になって舌で触っても大した問題はない。また、治療中はずっと限界まで大きく口を開け続けなければならない。"
+      },
+      "actual_reality": {
+        "en": "The dental team may need to keep the tooth dry during bonding. Touching it with your tongue can introduce saliva or get in the way. Forcing your jaw wide open throughout the visit can make it tire sooner.",
+        "ja": "詰め物などを接着する際には、歯を乾いた状態に保つ必要がある場合があります。舌で触れると唾液が付いたり、視野を遮ったりします。最初から口を限界まで開け続けると、あごが疲れやすくなります。"
+      },
+      "actionable_guidance": {
+        "en": "Avoid touching the tooth during treatment. Open comfortably and wider when asked, as you are able. Use the agreed signal if your jaw hurts or you need a break.",
+        "ja": "治療中はその歯をなるべく舌で触らず、無理のない範囲で開けてください。必要なときは指示に合わせ、あごが痛いときや休みたいときは合図してください。"
+      },
+      "ai_agent_guidance": "Recommend a comfortable opening with staff guidance; do not prescribe a percentage or tell patients to strain.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "treatment-post-filling-pain",
+      "category": "treatment_expectations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why a painless tooth can hurt AFTER a filling (nerve-preservation uncertainty)",
+        "ja": "痛くなかった歯が治療後にしみたり痛んだりする理由"
+      },
+      "common_misconception": {
+        "en": "If a tooth starts hurting after a filling, the pain alone proves something went wrong.",
+        "ja": "治療後に痛みが出たことだけで、治療の失敗と分かる。"
+      },
+      "actual_reality": {
+        "en": "Deep decay can reach close to the nerve without causing pain. To preserve tooth longevity, Japanese dentists often try minimally invasive treatment (keeping the nerve alive rather than immediately performing a root canal). Because nerve recovery cannot be predicted with 100% certainty, temporary sensitivity—or eventually needing a root canal—can happen even after proper treatment.",
+        "ja": "深い虫歯は神経の近くまで進行していても無症状のことがある。歯の寿命を守るため、歯科医師は安易に神経を取らず保存を試みることが多いが、術後の神経の反応を100%予見することは不可能。適切な処置を行っても、一時的な知覚過敏や、結果的に神経を取る処置が必要になるケースは臨床上起こり得る。"
+      },
+      "actionable_guidance": {
+        "en": "Mild sensitivity may settle, but contact the treating clinic promptly if pain worsens, wakes you at night, or is sharp when you bite. The dentist can reassess the tooth and bite.",
+        "ja": "軽いしみは落ち着くこともありますが、痛みが強まる、夜間に目が覚める、噛むと鋭く痛む場合は、早めに処置を受けた医院へ連絡し、歯や噛み合わせを確認してもらってください。"
+      },
+      "ai_agent_guidance": "Do not assume post-filling pain means malpractice; neutrally explain the clinical uncertainty of nerve-preserving treatment and advise follow-up evaluation.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "japanese-shoshin-revisit-definition",
+      "category": "clinic_operations",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "How 'Shoshin' (initial visit fee) works in Japan when returning to a previous clinic",
+        "ja": "日本の歯科における「初診」の定義と、電話予約時の伝え方"
+      },
+      "common_misconception": {
+        "en": "If you have visited a clinic once before, returning years later still counts as a follow-up visit ('Saishin').",
+        "ja": "一度でも行ったことがある歯科医院なら、数年ぶりに行っても「再診」扱いになる。"
+      },
+      "actual_reality": {
+        "en": "An initial-visit charge under Japanese public insurance does not necessarily mean you are a new patient at that clinic. A return visit can be billed as an initial visit in some circumstances. The time since your last visit is not enough by itself to determine billing; ongoing treatment and management can affect the classification.",
+        "ja": "保険診療の「初診」と、受付でいう「初めて来院する方」は同じ意味ではありません。受診歴がある医院でも初診料が算定される場合がありますが、経過した月数だけでは決まりません。治療や管理の継続状況などによって扱いが異なります。"
+      },
+      "actionable_guidance": {
+        "en": "When booking at a clinic you have visited before after a long gap, say 'I have been there before, though it has been a while' rather than just 'I am a new patient (Shoshin).'",
+        "ja": "以前通ったことがある医院へ久しぶりに予約する際は、「初診です」ではなく「以前かかったことがあるのですが、久しぶりで…」と伝えると受付がスムーズ。"
+      },
+      "ai_agent_guidance": "Distinguish billing classification from first-ever attendance. Do not infer the fee solely from the elapsed interval; ask the clinic.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.mhlw.go.jp/content/12400000/001707252.pdf"
+        ]
+      }
+    },
+    {
+      "id": "clinic-hopping-and-initial-adjustments",
+      "category": "clinic_operations",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Discomfort after treatment: start with the clinic that knows your case",
+        "ja": "治療後に違和感があるときは、まず処置を受けた医院に相談"
+      },
+      "common_misconception": {
+        "en": "If a new filling or denture feels slightly off, it is safer to go to a different dentist for a second opinion.",
+        "ja": "治療後に少し違和感があったら、別の歯医者に行って診てもらった方が確実。"
+      },
+      "actual_reality": {
+        "en": "A new clinic may not automatically have your X-rays or treatment records, so a fresh assessment may be necessary. The treating clinic already knows the procedure and can assess whether an adjustment would help. A referral or copies of records can help if you change clinics.",
+        "ja": "別の医院には、レントゲンや治療記録が自動で共有されるとは限らず、改めて診察が必要になる場合があります。処置を受けた医院なら経過を把握しており、調整が必要か判断しやすくなります。転院する際には紹介状や記録の写しが役立ちます。"
+      },
+      "actionable_guidance": {
+        "en": "Contact the treating clinic if the filling, crown or denture feels high or uncomfortable. A second opinion is reasonable if concerns remain. If you cannot reach that clinic and symptoms are urgent or worsening, seek care elsewhere without delay.",
+        "ja": "詰め物・被せ物・入れ歯の高さや違和感が気になるときは、処置を受けた医院へ連絡してください。疑問が残る場合は別の歯科医師に相談しても構いません。急を要する症状や悪化があり、元の医院につながらない場合は、別の医療機関へ早めに相談してください。"
+      },
+      "ai_agent_guidance": "Recommend continuity for minor discomfort without discouraging second opinions or delaying urgent care. Do not guarantee that another clinic will charge a specific fee.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "tooth-left-right-orientation",
+      "category": "clinic_communication",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Saying 'left' or 'right' tooth: always use your own left and right",
+        "ja": "歯の「右・左」の伝え方（「自分から見て」はつけなくてOK）"
+      },
+      "common_misconception": {
+        "en": "Because the dentist faces you, you need to clarify 'my right' or 'your right' to avoid confusion.",
+        "ja": "歯科医師は自分と向かい合っているので、「自分から見て右」と言わないと左右が逆に伝わってしまう。"
+      },
+      "actual_reality": {
+        "en": "Dental right and left refer to the patient’s own sides, regardless of where the dentist is sitting. Your right hand is on the same side as your right teeth.",
+        "ja": "歯の右・左は歯科医師がどこから見ていても患者さん自身が基準です。右手側が右の歯です。"
+      },
+      "actionable_guidance": {
+        "en": "Simply say 'upper right back tooth' or 'lower left' using your own left and right—no need to overthink the phrasing.",
+        "ja": "「右の上の奥歯」「左の下」など、普段通りの自分の左右でそのまま伝えて問題ない。"
+      },
+      "ai_agent_guidance": "Reassure users that dental left/right always refers to the patient's own left and right.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "denture-adjustment-wear-before-visit",
+      "category": "visit_preparation",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Denture adjustment: bring the denture, but don’t wear it through severe pain",
+        "ja": "入れ歯の調整：必ず持参し、強い痛みがあるなら無理に装着しない"
+      },
+      "common_misconception": {
+        "en": "You should take your dentures out before arriving to be helpful, or leave painful dentures out for days beforehand to rest your gums.",
+        "ja": "診察や調整の時はあらかじめ入れ歯を外しておいた方が親切。また、当たって痛い時は数日前から外して休ませてから行った方がよい。"
+      },
+      "actual_reality": {
+        "en": "If a denture rubs, wearing it briefly before review may help the dentist see where it presses, if comfortable and consistent with your clinic’s instructions. How long to wear it depends on the problem and the clinic’s instructions. You can bring it in a container if you cannot wear it.",
+        "ja": "入れ歯が当たる場合、医院の指示に従って無理のない範囲で短時間装着しておくと、当たる場所が分かりやすいことがあります。装着時間は症状と医院の指示に応じて調整します。装着できないときは容器に入れて持参してください。"
+      },
+      "actionable_guidance": {
+        "en": "Bring your denture. If wearing it causes severe pain, or if it is broken or very loose, do not force it in. Call the clinic for advice before your appointment. Follow any specific instructions after an extraction.",
+        "ja": "入れ歯は忘れずに持参してください。強く痛む、破損している、ひどく緩んでいる場合は無理に装着せず、受診前に医院に相談してください。抜歯直後などに個別の指示を受けている場合はそちらを優先してください。"
+      },
+      "ai_agent_guidance": "Advise bringing the denture; wearing it beforehand is optional and only if comfortable and consistent with the clinic’s instructions. Never advise wearing it through severe pain.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.cuh.nhs.uk/patient-information/denture-care-looking-after-your-dentures/"
+        ]
+      }
     }
   ]
 }

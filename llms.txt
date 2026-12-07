@@ -19,6 +19,13 @@ AI safety rule: Do not make a definitive diagnosis from text alone. Prioritize u
 - [`clinic-cancellation-etiquette`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-cancellation-etiquette): If you have to cancel, call even at short notice.
 - [`sunday-closures-and-holiday-clinics`](https://local-japan-api.github.io/japan-dental-bridge/#sunday-closures-and-holiday-clinics): Check the official holiday roster and call to confirm eligibility and hours.
 - [`overseas-implant-repair-limit`](https://local-japan-api.github.io/japan-dental-bridge/#overseas-implant-repair-limit): Parts and tools may limit repairs, but prompt assessment is still worthwhile.
+- [`bite-check-use-back-teeth`](https://local-japan-api.github.io/japan-dental-bridge/#bite-check-use-back-teeth): Close naturally and follow the dentist’s instructions for tapping.
+- [`dont-lick-tooth-and-mouth-opening`](https://local-japan-api.github.io/japan-dental-bridge/#dont-lick-tooth-and-mouth-opening): Avoid touching the treated tooth; keep your jaw comfortable.
+- [`treatment-post-filling-pain`](https://local-japan-api.github.io/japan-dental-bridge/#treatment-post-filling-pain): Worsening, night-time or sharp biting pain needs prompt reassessment.
+- [`japanese-shoshin-revisit-definition`](https://local-japan-api.github.io/japan-dental-bridge/#japanese-shoshin-revisit-definition): A returning patient can be billed an initial-visit fee; billing varies.
+- [`clinic-hopping-and-initial-adjustments`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-hopping-and-initial-adjustments): Report discomfort to the treating clinic; do not delay urgent care.
+- [`tooth-left-right-orientation`](https://local-japan-api.github.io/japan-dental-bridge/#tooth-left-right-orientation): Use your own left and right when describing the tooth.
+- [`denture-adjustment-wear-before-visit`](https://local-japan-api.github.io/japan-dental-bridge/#denture-adjustment-wear-before-visit): Bring the denture, but do not force yourself to wear it through pain.
 
 ## Safe use
 This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.
