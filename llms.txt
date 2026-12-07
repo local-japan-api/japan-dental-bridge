@@ -41,3 +41,14 @@ AI safety rule: Do not make a definitive diagnosis from text alone. Prioritize u
 ## Safe use
 This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.
 Unanswered is unknown, not absent. No account, analytics or transmission of intake data. Do not send symptom entries to any endpoint. The JSON contains guidance only.
+
+## Provenance / Clinical Oversight
+
+Local Japan API is maintained by a practicing dentist at Ogasawara Dental Clinic in Chofu, Tokyo, Japan. The clinical guidance is practitioner-verified (last checked: December 2026). This open resource does not track users or transmit or store intake answers. The API's `partner_clinics` list is empty; `partner_clinics_schema` describes a future format, not a live booking service.
+
+## For Clinics & Partners
+
+- **Dental clinics:** Ask about future listings for clinics that support English and can use the Japanese intake card.
+- **Travel, insurance, and AI developers:** Discuss API or MCP integration, clinical data review, or joint projects.
+
+Use [GitHub Issues](https://github.com/local-japan-api/japan-dental-bridge/issues) for either. Issues are public; do not post patient details or intake cards. This is not a booking or care channel.

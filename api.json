@@ -917,5 +917,53 @@
         "last_verified": "2026-12"
       }
     }
-  ]
+  ],
+  "clinical_oversight": {
+    "maintained_by": "Local Japan API (Practicing Dentist in Chofu, Tokyo)",
+    "reference_clinic": "Ogasawara Dental Clinic (Chofu, Tokyo)",
+    "verification_standard": "practitioner_verified",
+    "last_verified": "2026-12"
+  },
+  "partner_clinics": [],
+  "partner_clinics_schema": {
+    "type": "object",
+    "description": "Reserved shape for future verified partner listings. Currently empty; no booking integration is available.",
+    "properties": {
+      "clinic_id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "area": {
+        "type": "string"
+      },
+      "nearest_station": {
+        "type": "string"
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "accepts_intake_card": {
+        "type": "boolean"
+      },
+      "booking_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "capabilities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "verified_date": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  }
 }

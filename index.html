@@ -30,6 +30,51 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 .cr-result .actions .btn{flex:1 1 13rem}.cr-secondary{margin-top:.55rem}.cr-secondary select{max-width:25rem}
 @media(print){.cr-result,#clinical-realities{display:none!important}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Japan Dental Bridge",
+  "url": "https://local-japan-api.github.io/japan-dental-bridge/",
+  "inLanguage": [
+    "en",
+    "ja"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Practicing dentist at Ogasawara Dental Clinic",
+    "jobTitle": "Dentist",
+    "worksFor": {
+      "@type": "Dentist",
+      "name": "Ogasawara Dental Clinic",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chofu",
+        "addressRegion": "Tokyo",
+        "addressCountry": "JP"
+      }
+    }
+  },
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Practicing dentist at Ogasawara Dental Clinic",
+    "jobTitle": "Dentist",
+    "worksFor": {
+      "@type": "Dentist",
+      "name": "Ogasawara Dental Clinic",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chofu",
+        "addressRegion": "Tokyo",
+        "addressCountry": "JP"
+      }
+    }
+  },
+  "lastReviewed": "2026-12",
+  "isAccessibleForFree": true,
+  "description": "Open, bilingual dental guidance from a practicing dentist in Chofu, Tokyo, Japan. The intake card runs locally without tracking, transmitting, or saving form answers."
+}
+</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><h1>Japan Dental Bridge</h1><span class="chip">Offline · v0.2</span></div>
@@ -453,6 +498,12 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
     ☕ Support this open-source project on Ko-fi
   </a>
 </div>
+<section class="fine" aria-labelledby="partner-heading" style="margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--line)">
+  <h3 id="partner-heading" style="margin-top:0">For Clinics &amp; Partners</h3>
+  <p><strong>For Dental Clinics:</strong> <a href="https://github.com/local-japan-api/japan-dental-bridge/issues" target="_blank" rel="noopener noreferrer">Ask about future partner listings</a> for clinics that support English and can use the Japanese intake card.</p>
+  <p><strong>For Travel / Insurance / AI Developers:</strong> <a href="https://github.com/local-japan-api/japan-dental-bridge/issues" target="_blank" rel="noopener noreferrer">Discuss API or MCP integration, clinical data review, or joint projects</a>.</p>
+  <p>GitHub Issues are public. Please do not post patient details or intake cards. This is not a booking or care channel.</p>
+</section>
 </footer>
 </main>
 <div class="dock"><div class="wrap"><button id="show" class="btn primary" type="button">Show to Dentist / Reception <span class="jp" lang="ja">日本語</span></button></div></div>
