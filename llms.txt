@@ -32,6 +32,11 @@ AI safety rule: Do not make a definitive diagnosis from text alone. Prioritize u
 - [`root-tip-abscess-not-brushing-fault`](https://local-japan-api.github.io/japan-dental-bridge/#root-tip-abscess-not-brushing-fault): A gum bump needs prompt assessment even without pain; do not assume the cause.
 - [`why-phone-quotes-cannot-be-exact`](https://local-japan-api.github.io/japan-dental-bridge/#why-phone-quotes-cannot-be-exact): Ask for an initial estimate, then confirm the plan and cost after assessment.
 - [`dental-xray-limitations`](https://local-japan-api.github.io/japan-dental-bridge/#dental-xray-limitations): A normal-looking X-ray does not rule out all causes; do not ignore persistent pain.
+- [`longer-adjustments-mean-precision`](https://local-japan-api.github.io/japan-dental-bridge/#longer-adjustments-mean-precision): Time or pressure alone cannot tell you how skilled a dentist is; signal discomfort.
+- [`everyday-vs-dental-terminology`](https://local-japan-api.github.io/japan-dental-bridge/#everyday-vs-dental-terminology): Describe the tooth in everyday words and ask what the diagnosis means.
+- [`neglected-teeth-no-judgment`](https://local-japan-api.github.io/japan-dental-bridge/#neglected-teeth-no-judgment): Do not put off seeing a dentist out of embarrassment; start with what needs attention now.
+- [`general-dentists-handle-cosmetic-care`](https://local-japan-api.github.io/japan-dental-bridge/#general-dentists-handle-cosmetic-care): Ask a general dental clinic about tooth-colored resin or ceramic options.
+- [`why-cavity-diagnoses-differ`](https://local-japan-api.github.io/japan-dental-bridge/#why-cavity-diagnoses-differ): Screenings flag possible decay; when no drilling is needed now, ask about monitoring and the next check.
 
 ## Safe use
 This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.

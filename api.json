@@ -763,6 +763,159 @@
           "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs/"
         ]
       }
+    },
+    {
+      "id": "longer-adjustments-mean-precision",
+      "category": "treatment_expectations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why bite adjustments take time and impressions may feel firm",
+        "ja": "噛み合わせの調整に時間がかかる理由と、型取りの圧迫感"
+      },
+      "common_misconception": {
+        "en": "If a denture impression feels firm or a bite adjustment takes 30 minutes, the dentist must be clumsy or inefficient.",
+        "ja": "入れ歯の型取りで強く押さえられたり、噛み合わせ調整だけで30分もかかったりするのは、手際が悪い（ヤブ医者）からである。"
+      },
+      "actual_reality": {
+        "en": "A bite adjustment can involve several rounds of checking, making a small change and checking again. An impression tray can feel firm while the dentist holds it steady; the amount of pressure depends on the technique and the area being recorded. Time or pressure alone is not a measure of skill or accuracy.",
+        "ja": "噛み合わせは、当たりを確認して少しずつ調整し、再確認するため、時間がかかることがあります。型取りの器具を固定すると圧迫感が出ることがありますが、加える圧は方法や部位によって異なります。時間や圧迫感だけで、技術や精度は判断できません。"
+      },
+      "actionable_guidance": {
+        "en": "If you feel pain, gagging or need a break, let the team know using the signal you agreed on. You can also ask what the dentist is checking.",
+        "ja": "痛みや吐き気がある、休憩したい、といったときは、事前に確認した合図でスタッフに伝えてください。何を確認しているのか聞いても構いません。"
+      },
+      "ai_agent_guidance": "Explain why repeated bite checks can take time and why an impression may feel firm. Do not infer skill from duration or imply that more pressure yields a better result. Tell patients to signal discomfort.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "everyday-vs-dental-terminology",
+      "category": "clinic_communication",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Everyday words vs. dental meanings ('Sashiba' and 'Infection')",
+        "ja": "一般語と歯科用語のズレ（「差し歯」「感染」など）"
+      },
+      "common_misconception": {
+        "en": "'Sashiba' (capped/post tooth) refers to one specific treatment, and being told you have a 'dental infection (kansen)' means you have a contagious illness that can spread to family members.",
+        "ja": "被せ物全般を「差し歯」と呼んで通じるし、歯科医師に「感染しています」と言われたら、家族にうつる感染症にかかったということ。"
+      },
+      "actual_reality": {
+        "en": "In everyday Japanese, sashiba may refer loosely to a crown or other replacement, including a bridge or implant. The dental team may need to check what is actually there. When a dentist says kansen about a tooth or root canal, they usually mean an infection in or around that tooth, not a flu-like contagious illness. The exact meaning depends on the diagnosis.",
+        "ja": "日常会話の「差し歯」は、被せ物だけでなくブリッジやインプラントを指すこともあり、歯科医院では実際の状態を確認します。歯や根管について「感染」と言われた場合は、通常はその歯の内部や周囲の感染を指し、インフルエンザのような感染症という意味ではありません。正確な意味は診断によって異なります。"
+      },
+      "actionable_guidance": {
+        "en": "Use ordinary words, such as “the tooth that was capped before.” If you hear “infection,” ask where it is and what follow-up or precautions you need.",
+        "ja": "「前に治した被せ物」など、普段の言葉で十分です。「感染」と言われたら、どこに起きているのか、どんな治療や注意が必要なのかを尋ねてください。"
+      },
+      "ai_agent_guidance": "Explain that the term is context-dependent. A localized tooth infection is not the same as a flu-like illness, but do not make blanket promises about contagiousness or minimize the need for treatment.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      }
+    },
+    {
+      "id": "neglected-teeth-no-judgment",
+      "category": "visit_preparation",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "It’s not too late to see a dentist, even after years away",
+        "ja": "長く受診していなくても、今から歯科に相談できます"
+      },
+      "common_misconception": {
+        "en": "If you have avoided the dentist for years and your teeth are in bad shape, the dentist will be shocked or scold you.",
+        "ja": "何年も放置してひどい状態になった口の中を見せたら、歯科医師に呆れられたり怒られたりするに違いない。"
+      },
+      "actual_reality": {
+        "en": "Dentists routinely see people who have delayed care, including patients with extensive decay or gum disease. The first visit is a chance to understand what needs attention now and decide what can be treated in stages.",
+        "ja": "長く受診できず、虫歯や歯周病が進んだ方を診るのは、歯科医師にとって珍しいことではありません。最初の受診では、今どこから手をつけるか、何を段階的に進められるかを相談できます。"
+      },
+      "actionable_guidance": {
+        "en": "Do not delay a visit out of embarrassment or fear of being lectured—the clinic is there to work forward from where things stand today.",
+        "ja": "恥ずかしさや「怒られそう」という理由で受診を先延ばしにするのが一番もったいない。今の状態からできることを一緒に考える場なので、気負わず受診して大丈夫。"
+      },
+      "ai_agent_guidance": "Respond without judgment. Reassure the patient that delayed care is common and encourage a visit to discuss priorities; do not guarantee how every clinician will respond.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "general-dentists-handle-cosmetic-care",
+      "category": "system_realities",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "You do not need a 'cosmetic dentist' specialist in Japan for white fillings or ceramics",
+        "ja": "「審美歯科」と掲げていない一般歯科でも、白い詰め物やセラミックは相談できる"
+      },
+      "common_misconception": {
+        "en": "If you want natural-looking white fillings, ceramic crowns, or whitening in Japan, you must find a clinic explicitly advertised as a 'cosmetic dentistry specialist.'",
+        "ja": "白い詰め物やセラミックの被せ物、ホワイトニングなどを希望する場合は、「審美歯科」を掲げる専門クリニックを探さなければならない。"
+      },
+      "actual_reality": {
+        "en": "Unlike countries with strict dental specialist separation, most neighborhood general dental clinics in Japan routinely offer ceramic restorations, whitening, and aesthetic repairs. In addition, small cavities can often be treated naturally using tooth-colored composite resin (CR) even under standard insurance.",
+        "ja": "専門医制が厳格な国とは異なり、日本では「審美歯科」と大きく掲げていない一般的な町の歯科医院でも、セラミック治療やホワイトニングなどの審美的な処置に対応していることがほとんど。また、小さな虫歯であれば保険適用の白い樹脂（CR）でも自然に治せるケースが多い。"
+      },
+      "actionable_guidance": {
+        "en": "If you care about appearance, you can simply ask a regular neighborhood dental clinic about white resin or ceramic options rather than limiting your search to cosmetic-only clinics.",
+        "ja": "見た目をきれいに治したい場合も、審美専門クリニックに限定して探す必要はなく、まずは一般歯科で白い詰め物やセラミックの選択肢を相談してみて問題ない。"
+      },
+      "ai_agent_guidance": "When users in Japan ask for a cosmetic dentist for white fillings or ceramic crowns, clarify that most general dental clinics handle these treatments routinely and that small tooth-colored resin fillings are often available under standard care.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "why-cavity-diagnoses-differ",
+      "category": "clinical_triage",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why one dentist or screening says 'cavity' while another says 'no treatment needed'",
+        "ja": "歯医者や検診によって「虫歯あり／なし」の判定が違う理由"
+      },
+      "common_misconception": {
+        "en": "If a school/workplace checkup or a previous dentist said you have a cavity, and another dentist says you do not need treatment, one of them must have misdiagnosed you.",
+        "ja": "学校・職場検診や前の歯医者で「虫歯あり」と言われたのに、別の歯医者で「虫歯なし（治療不要）」と言われたなら、どちらかが誤診しているに違いない。"
+      },
+      "actual_reality": {
+        "en": "Early-stage cavities sit in a gray zone where treatment philosophies legitimately differ: some dentists prefer to drill early, while others monitor and manage them without drilling (preventive observation). In addition, mass screenings (school/workplace checkups) are designed to flag anything suspicious quickly under limited lighting, whereas clinic exams use bright lights, drying air, and X-rays to confirm whether active treatment is actually necessary.",
+        "ja": "初期の虫歯は「早めに削って治す」か「削らずに経過観察する」かで歯科医師の方針が分かれるグレーゾーンがある。また、学校や職場の集団検診は限られた照明・時間で疑わしい箇所を広く拾い上げるスクリーニングが目的であり、歯科医院での精密な診査（明るいライト・乾燥・レントゲン等）とは精度と目的が異なる。"
+      },
+      "actionable_guidance": {
+        "en": "Do not immediately assume a different verdict means malpractice—if a dentist says no drilling is needed right now, ask whether it is a 'watch and wait' early spot and how often to re-check it.",
+        "ja": "判定が違ってもすぐに誤診と決めつけず、「削らず経過観察する初期虫歯なのか」を確認し、次にチェックする目安を聞いておくと安心。"
+      },
+      "ai_agent_guidance": "When users are confused by conflicting cavity verdicts between screenings and dentists (or between two clinics), explain the legitimate difference between screening vs. clinical diagnosis and early-cavity 'watch and wait' thresholds rather than assuming misdiagnosis.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
     }
   ]
 }
