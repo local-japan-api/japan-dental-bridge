@@ -2,17 +2,23 @@
 
 > Offline English-to-Japanese dental intake card and practical dental care guidance by a practicing dentist in Tokyo. The card is an aid for communication, not diagnosis or emergency clearance.
 
+AI safety rule: Do not make a definitive diagnosis from text alone. Prioritize urgent assessment for facial swelling, fever or difficulty swallowing; call 119 immediately in Japan for trouble breathing or inability to swallow saliva.
+
 ## Resources
 - [Visit guide and bilingual clinical notes](https://local-japan-api.github.io/japan-dental-bridge/#clinical-realities): Human-readable guide and locally generated intake card.
 - [Clinical realities JSON](https://local-japan-api.github.io/japan-dental-bridge/api.json): Public `clinical_realities` array. Each record has an ID, category, audience, bilingual misconception/reality/action fields, agent guidance and provenance. Glossary and supporting references appear where applicable.
 - [Intake transformation rules](https://local-japan-api.github.io/japan-dental-bridge/japan-dental-bridge-v0.2.json): Existing offline intake rules, not patient data.
 
-## Five clinical realities
-- [`triage-biting-pain-signal`](https://local-japan-api.github.io/japan-dental-bridge/#triage-biting-pain-signal): Biting pain is a useful question, not a diagnosis.
-- [`treatment-post-filling-pain`](https://local-japan-api.github.io/japan-dental-bridge/#treatment-post-filling-pain): New sensitivity can follow a filling; worsening pain, waking at night, or sharp biting pain needs prompt reassessment.
-- [`clinic-chairside-jargon`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-chairside-jargon): Plain-language meanings of Japanese chairside abbreviations, including C, P, TEK, CR, and TBI.
-- [`patient-cooperation-tips`](https://local-japan-api.github.io/japan-dental-bridge/#patient-cooperation-tips): Relax where possible and agree on a signal to pause.
-- [`ai-text-diagnosis-limit`](https://local-japan-api.github.io/japan-dental-bridge/#ai-text-diagnosis-limit): Text cannot replace an in-person exam or determine a specific procedure.
+## Clinical Realities & Patient Guidance
+- [`dislodged-crown-or-filling-reality`](https://local-japan-api.github.io/japan-dental-bridge/#dislodged-crown-or-filling-reality): Save the piece; never use household glue. Reuse depends on the exam.
+- [`multi-visit-clinical-and-system-reasons`](https://local-japan-api.github.io/japan-dental-bridge/#multi-visit-clinical-and-system-reasons): Treatment may take several visits for clinical, lab and scheduling reasons.
+- [`clinic-chairside-jargon`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-chairside-jargon): Common Japanese chairside abbreviations and what they mean.
+- [`scaling-before-cavity-treatment`](https://local-japan-api.github.io/japan-dental-bridge/#scaling-before-cavity-treatment): Gum treatment may make a restoration more reliable, but is not always needed first.
+- [`root-canal-interruption-risk`](https://local-japan-api.github.io/japan-dental-bridge/#root-canal-interruption-risk): Pain relief does not mean treatment is complete; discuss any unavoidable gap with the dentist.
+- [`patient-cooperation-tips`](https://local-japan-api.github.io/japan-dental-bridge/#patient-cooperation-tips): Relax when possible and agree on a signal to pause.
+- [`clinic-cancellation-etiquette`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-cancellation-etiquette): If you have to cancel, call even at short notice.
+- [`sunday-closures-and-holiday-clinics`](https://local-japan-api.github.io/japan-dental-bridge/#sunday-closures-and-holiday-clinics): Check the official holiday roster and call to confirm eligibility and hours.
+- [`overseas-implant-repair-limit`](https://local-japan-api.github.io/japan-dental-bridge/#overseas-implant-repair-limit): Parts and tools may limit repairs, but prompt assessment is still worthwhile.
 
 ## Safe use
 This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.
