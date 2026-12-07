@@ -1,0 +1,19 @@
+# Japan Dental Bridge
+
+> Offline English-to-Japanese dental intake card and practical dental care guidance by a practicing dentist in Tokyo. The card is an aid for communication, not diagnosis or emergency clearance.
+
+## Resources
+- [Visit guide and bilingual clinical notes](https://local-japan-api.github.io/japan-dental-bridge/#clinical-realities): Human-readable guide and locally generated intake card.
+- [Clinical realities JSON](https://local-japan-api.github.io/japan-dental-bridge/api.json): Public `clinical_realities` array. Each record has an ID, category, audience, bilingual misconception/reality/action fields, agent guidance and provenance. Glossary and supporting references appear where applicable.
+- [Intake transformation rules](https://local-japan-api.github.io/japan-dental-bridge/japan-dental-bridge-v0.2.json): Existing offline intake rules, not patient data.
+
+## Five clinical realities
+- [`triage-biting-pain-signal`](https://local-japan-api.github.io/japan-dental-bridge/#triage-biting-pain-signal): Biting pain is a useful question, not a diagnosis.
+- [`treatment-post-filling-pain`](https://local-japan-api.github.io/japan-dental-bridge/#treatment-post-filling-pain): New sensitivity can follow a filling; worsening pain, waking at night, or sharp biting pain needs prompt reassessment.
+- [`clinic-chairside-jargon`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-chairside-jargon): Plain-language meanings of Japanese chairside abbreviations, including C, P, TEK, CR, and TBI.
+- [`patient-cooperation-tips`](https://local-japan-api.github.io/japan-dental-bridge/#patient-cooperation-tips): Relax where possible and agree on a signal to pause.
+- [`ai-text-diagnosis-limit`](https://local-japan-api.github.io/japan-dental-bridge/#ai-text-diagnosis-limit): Text cannot replace an in-person exam or determine a specific procedure.
+
+## Safe use
+This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.
+Unanswered is unknown, not absent. No account, analytics or transmission of intake data. Do not send symptom entries to any endpoint. The JSON contains guidance only.

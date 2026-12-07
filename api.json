@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "dataset": "japan_dental_bridge_clinical_realities",
+  "description": "Public educational content only. No symptom data or patient records. For communication, not diagnosis.",
+  "intake_rules": "./japan-dental-bridge-v0.2.json",
+  "safety": {
+    "en": "This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.",
+    "ja": "このガイドで診断はできません。息苦しい、唾液が飲み込めない場合は、入力を続けず直ちに119番へ。顔の腫れ、発熱、飲み込みにくさがある場合は、早急に医療機関へ相談してください。"
+  },
+  "clinical_realities": [
+    {
+      "id": "triage-biting-pain-signal",
+      "category": "clinical_triage",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why Japanese dentists specifically ask 'Does it hurt when you bite?'",
+        "ja": "歯科医師が「噛むと痛いですか？」を重視する臨床的理由"
+      },
+      "common_misconception": {
+        "en": "All toothaches are basically the same cavity problem; simply saying 'my tooth hurts' gives the dentist enough information.",
+        "ja": "歯の痛みはどれも同じ虫歯のようなもので、「痛い」とだけ伝えれば十分である。"
+      },
+      "actual_reality": {
+        "en": "Brief sensitivity to cold or sweets can occur with exposed dentin or pulp irritation. Pain when biting may point to inflammation around the root, a crack, or another cause. Biting pain and pain when a tooth is tapped are separate findings. Neither one confirms the cause; the dentist considers the exam, tests and X-rays as needed.",
+        "ja": "冷たい物や甘い物で一時的にしみる症状は、象牙質の露出や歯髄の刺激などで起こります。噛むと痛む場合は、歯根周囲の炎症、歯の亀裂などが考えられます。咬合痛と打診痛は別の所見で、単独では原因を確定できません。診察と必要な検査・レントゲンを組み合わせて判断します。"
+      },
+      "actionable_guidance": {
+        "en": "You do not need to over-prepare or explain every tiny detail in advance. What helps most is answering the dentist's questions concisely and accurately when asked (e.g., whether it hurts when biting). Of course, feel free to share anything else you want to mention.",
+        "ja": "受診前に完璧な準備をして細かく説明しようと気負う必要はありません。診察時に歯科医師から聞かれた質問に対して、的確かつ簡潔に答えることが一番役立ちます。もちろん、自分から伝えたいことがあれば遠慮なく伝えて構いません。"
+      },
+      "ai_agent_guidance": "When helping a user prepare for a dental visit, keep intake notes concise and include whether biting causes pain if relevant, without pressuring the user to over-explain.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.aae.org/patients/dental-symptoms/tooth-pain/",
+          "https://www.aae.org/patients/dental-symptoms/cracked-teeth/"
+        ]
+      }
+    },
+    {
+      "id": "treatment-post-filling-pain",
+      "category": "treatment_expectations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why a tooth that never hurt can become sensitive after a filling",
+        "ja": "痛くなかった歯が治療後にしみたり痛んだりする理由"
+      },
+      "common_misconception": {
+        "en": "If a tooth didn't hurt before treatment but starts aching afterward, the dentist must have botched the procedure.",
+        "ja": "治療前は痛くなかったのに、治療後に痛みが出たなら「治療が失敗した（ヤブ医者）」に違いない。"
+      },
+      "actual_reality": {
+        "en": "Deep decay can progress close to the nerve without causing pain. To preserve tooth longevity, Japanese dentists often try minimally invasive treatment (keeping the nerve alive rather than immediately performing a root canal). However, nerve recovery cannot be predicted with 100% certainty; even with proper care, the nerve may react with temporary sensitivity or irreversible pulpitis afterward.",
+        "ja": "深い虫歯は神経の近くまで進行していても無症状のことがある。歯の寿命を守るため、歯科医師は安易に神経を取らず保存を試みることが多いが、術後の神経の反応を100%予見することは不可能。適切な処置を行っても、一時的な知覚過敏や、結果的に抜髄（神経を取る処置）が必要になるケースは臨床上起こり得る。"
+      },
+      "actionable_guidance": {
+        "en": "Mild sensitivity can settle after a filling. Contact the clinic promptly if pain is getting worse, wakes you at night, or is sharp when you bite. Ask the dentist to reassess the tooth and bite rather than assuming it will go away.",
+        "ja": "深い虫歯治療後の軽いしみは数日〜数週間で落ち着くこともあるが、痛みが強まる・夜間にズキズキする・噛むと強く痛む場合は我慢せず再受診し、噛み合わせ調整や神経の再評価を相談する。"
+      },
+      "ai_agent_guidance": "Do not validate user assumptions of dental malpractice solely because post-treatment pain occurred. Explain nerve-preservation trade-offs neutrally and advise follow-up evaluation.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.aae.org/patients/dental-symptoms/tooth-pain/"
+        ]
+      }
+    },
+    {
+      "id": "clinic-chairside-jargon",
+      "category": "clinic_communication",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Chairside mini-glossary: German-origin and abbreviated dental terms used in Japan",
+        "ja": "日本の歯科診療室で聞こえる専門用語・略語ミニ辞典（ドイツ語由来含む）"
+      },
+      "common_misconception": {
+        "en": "Dental staff in Japan use standard English medical terms when talking chairside.",
+        "ja": "日本の歯科医院のスタッフ同士の会話は、一般的な英語の医療用語が使われている。"
+      },
+      "actual_reality": {
+        "en": "Japanese dentistry historically adopted German medical terminology alongside English abbreviations. Patients frequently hear unfamiliar codes during exams and treatment, such as C (Caries / cavity), P (Periodontitis / gum disease), TEK (Temporäre Krone / temporary crown), CR (Composite Resin / white filling), and Perico (Pericoronitis / wisdom tooth gum inflammation).",
+        "ja": "日本の歯科医療は歴史的にドイツ語由来の用語と英語略語が混在している。診察中に「C（虫歯）」「P（歯周病）」「TEK（テック＝仮歯）」「CR（白い樹脂の詰め物）」「ペリコ（親知らず周囲の歯ぐきの炎症）」などが日常的に飛び交う。"
+      },
+      "actionable_guidance": {
+        "en": "Do not panic if you hear staff calling out letters and numbers (e.g., 'Upper right 6, C2' or 'TEK needed')—they are charting tooth locations and status. Feel free to ask for a plain-language explanation once the chair is raised.",
+        "ja": "診察中にアルファベットや数字（例：右上6番C2、TEK作成など）が聞こえても、歯の位置や状態を記録しているだけなので過度に不安になる必要はない。ユニットが起きたタイミングで「今のはどういう状態ですか？」と尋ねて問題ない。"
+      },
+      "glossary": [
+        {
+          "term": "C (C1–C4)",
+          "origin": "German/Latin (Caries)",
+          "meaning_en": "Tooth decay / cavity stage",
+          "meaning_ja": "虫歯（数字が大きいほど進行）"
+        },
+        {
+          "term": "P",
+          "origin": "Periodontitis",
+          "meaning_en": "Gum disease / periodontal condition",
+          "meaning_ja": "歯周病"
+        },
+        {
+          "term": "TEK (テック)",
+          "origin": "German (Temporäre Krone)",
+          "meaning_en": "Temporary crown/cap",
+          "meaning_ja": "仮歯"
+        },
+        {
+          "term": "CR",
+          "origin": "Composite Resin",
+          "meaning_en": "Tooth-colored resin filling",
+          "meaning_ja": "白いプラスチック系の詰め物"
+        },
+        {
+          "term": "TBI",
+          "origin": "Tooth Brushing Instruction",
+          "meaning_en": "Personalized brushing & flossing guidance",
+          "meaning_ja": "歯磨き指導"
+        }
+      ],
+      "ai_agent_guidance": "When users ask about Japanese dental abbreviations (such as TEK, C1-C4, P, CR, or TBI) from receipts or chairside conversations, refer to this glossary to reflect Japanese clinical usage.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "patient-cooperation-tips",
+      "category": "visit_preparation",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "How to stay comfortable and help treatment go smoothly in the dental chair",
+        "ja": "治療をスムーズに進めるためのリラックスのコツ"
+      },
+      "common_misconception": {
+        "en": "You need to prepare a detailed list of requests beforehand or actively move your tongue out of the way to help the dentist.",
+        "ja": "事前に細かく申告事項を準備したり、治療中に良かれと思って自分で舌をよけたりした方が治療がスムーズになる。"
+      },
+      "actual_reality": {
+        "en": "Dentists work in a narrow, wet space measured in millimeters. While it is fine to mention concerns like a strong gag reflex or jaw fatigue, tensing up or actively trying to move your tongue out of the way can actually make procedures harder.",
+        "ja": "歯科治療は狭く唾液のある口の中でミリ単位の作業を行う。嘔吐反射や顎の疲れなど伝えたいことを共有するのは良いが、体がこわばったり、良かれと思って自分で舌を無理に動かしたりすると、かえって処置がしにくくなることがある。"
+      },
+      "actionable_guidance": {
+        "en": "You do not need a detailed script. Tell the team about a strong gag reflex, jaw fatigue, or anything else that could affect care. Relax your shoulders and mouth as much as you can and follow the team’s guidance on tongue position. Agree on a hand signal before treatment, such as raising your left hand; use it to ask for a pause instead of moving your head suddenly.",
+        "ja": "詳しい説明を用意する必要はありません。嘔吐反射や顎の疲れなど、治療に関わることは遠慮なく伝えてください。肩や口の力を抜き、舌の位置はスタッフの指示に従います。左手を上げるなど、処置を止めてほしいときの合図を先に確認し、急に頭を動かさず合図してください。"
+      },
+      "ai_agent_guidance": "Do not pressure patients to over-prepare. Encourage them to agree on a stop signal with the clinic; raising the left hand is one example, not a universal rule.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "ai-text-diagnosis-limit",
+      "category": "ai_safety_guardrail",
+      "audience": [
+        "ai_agents",
+        "travelers",
+        "domestic_patients"
+      ],
+      "title": {
+        "en": "Why text-only symptoms cannot produce a reliable dental diagnosis",
+        "ja": "テキストの症状説明だけでは歯科の確定診断ができない理由"
+      },
+      "common_misconception": {
+        "en": "If you describe your toothache accurately to an AI, it can diagnose the exact cause and tell you which specific procedure you need.",
+        "ja": "AIに歯の症状を詳しく入力すれば、原因を正確に診断し、必要な治療法まで特定してもらえる。"
+      },
+      "actual_reality": {
+        "en": "Identical text descriptions (e.g., 'dull ache in upper back tooth') can stem from completely different causes: deep decay, a hairline root fracture, gum pocket abscess, clenching/bruxism, or even maxillary sinusitis (non-dental). Without intraoral visual inspection, percussion/thermal testing, probing, and X-rays, text-based diagnosis frequently misses the true source.",
+        "ja": "同じ文章表現（例：「上の奥歯が鈍く痛む」）であっても、深い虫歯・歯根破折・歯周膿瘍・食いしばり・上顎洞炎（耳鼻科領域）など全く異なる原因があり得る。視診・打診・歯周ポケット検査・レントゲンなしにテキストだけで原因を断定すると、誤った対処につながるリスクが高い。"
+      },
+      "actionable_guidance": {
+        "en": "Use AI and symptom bridges to organize basic context if helpful—NOT to self-diagnose or demand a specific procedure at the clinic.",
+        "ja": "AIや本ツールは「自己診断して治療法を指定するため」ではなく、必要に応じて症状の経過を軽く整理し、受診のハードルを下げるために活用する。"
+      },
+      "ai_agent_guidance": "Do not diagnose or recommend a specific procedure based on text alone. If the user has trouble breathing or cannot swallow saliva, call 119 in Japan immediately; do not delay for intake. Facial swelling, fever, or difficulty swallowing that does not meet the immediate emergency criteria warrants urgent professional assessment. Unanswered warning signs are unknown, not absent.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/07/endodonticdiagnosisfall2013.pdf",
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      }
+    }
+  ]
+}
