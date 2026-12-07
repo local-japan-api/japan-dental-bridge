@@ -19,6 +19,16 @@ dialog{width:min(36rem,calc(100% - 1rem));border:2px solid var(--navy);border-ra
 @media(min-width:580px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-grid{grid-template-columns:1.2fr 1fr 1fr}.wide{grid-column:1/-1}.panel{padding:1rem 1.15rem}}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.modal-card{overflow:auto;overscroll-behavior:contain}.modal-actions{border-top:1px solid var(--line);padding-top:.35rem;background:#fff}
 @media(print){header,.static,#intake,.dock,.tabs,.actions,details,footer,.notice,#guide,#callCard,dialog{display:none!important}body{background:white;padding:0}#output,#japanese{display:block!important}.panel,.cardtext{border:0;padding:0;color:black}}
+/* Clinical guide navigation (page-local, no external assets) */
+.cr-title,.cr-ja{display:block}.cr-ja{font-size:.85rem;color:var(--sub);font-weight:620;margin-top:.16rem}
+.cr-entry{border-top:1px solid var(--line);padding:.65rem 0;scroll-margin-top:.7rem}.cr-entry:first-of-type{border-top:0}
+.cr-entry>h3{margin:0 0 .32rem}.cr-advice{font-size:.9rem;margin:.3rem 0}.cr-entry details>summary{font-size:.88rem;color:var(--active)}
+.cr-entry details[open]{padding-bottom:.2rem}.cr-filters{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .25rem}.cr-filters .btn{justify-content:flex-start;text-align:left;font-size:.84rem;flex:1 0 12rem}
+.cr-filters [aria-pressed=true]{background:#e0f1ed;color:#0d5146;border-color:#3c8a78}.cr-filter-ja{display:block;font-size:.75rem}.cr-count{margin:.2rem 0 .45rem}
+.cr-result{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}.cr-result h3{margin-top:0}
+.cr-related-list{padding-inline-start:1.15rem}.cr-related-list a{display:block;padding:.37rem .2rem;min-height:44px}.cr-related-list a+small{display:block;color:var(--sub);font-size:.84rem}
+.cr-result .actions .btn{flex:1 1 13rem}.cr-secondary{margin-top:.55rem}.cr-secondary select{max-width:25rem}
+@media(print){.cr-result,#clinical-realities{display:none!important}}
 </style>
 </head>
 <body>
@@ -47,6 +57,16 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 <div class="entry wide"><label for="stay">Days left in Japan</label><div class="short-fields"><input type="text" id="stay" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="e.g. 3"><label class="check"><input type="checkbox" id="resident"> I live in Japan</label></div></div>
 </div><div class="inputs" id="trip"></div>
 </fieldset>
+<div class="entry cr-secondary">
+<label for="guideTopic">Related guide topic <span class="fine">(optional · not added to your card)</span></label>
+<select id="guideTopic" autocomplete="off">
+ <option value="">Match my answers automatically</option>
+ <option value="denture">Denture trouble</option>
+ <option value="wisdom">Wisdom tooth concern</option>
+ <option value="after">Discomfort after dental treatment</option>
+ <option value="booking">Booking, first visit or cost</option>
+</select>
+</div>
 <div class="actions"><button id="build" type="button" class="btn primary">Build my dental card</button><button id="clear" type="button" class="btn">Clear answers</button></div>
 </form>
 </section>
@@ -70,256 +90,358 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hi
 <div class="actions"><button type="button" id="expandCall" class="btn primary">Show call request</button><button type="button" id="copyCall" class="btn">Copy call request</button></div>
 <p id="callStatus" class="notice" role="status"></p>
 </section>
+<section id="crRelated" class="cr-result" aria-labelledby="crRelatedHeading" hidden>
+<h3 id="crRelatedHeading">Before You Go: Key Clinical Realities for Your Situation <span class="cr-ja" lang="ja">受診前に知っておきたい現場のリアル</span></h3>
+<p class="fine">Related reading, not a diagnosis. Follow any urgent-care instructions first.</p>
+<ul id="crRelatedList" class="cr-related-list"></ul>
+</section>
+<section id="crFind" class="cr-result" aria-labelledby="crFindHeading" hidden>
+<h3 id="crFindHeading">Next step: Find a dentist</h3>
+<p class="fine">These links open Google Maps with a generic search. Your answers are not shared. Call ahead to confirm language support and availability.</p>
+<div class="actions">
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=dentist%20near%20me" target="_blank" rel="noopener noreferrer">Dentist near me</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=English-speaking%20dentist%20near%20me" target="_blank" rel="noopener noreferrer">English-speaking dentist near me</a>
+</div>
+</section>
 </section>
 <section id="clinical-realities" class="panel" aria-labelledby="clinicalRealitiesHeading">
 <h2 id="clinicalRealitiesHeading">Dental care in Japan: what to know</h2>
 <p class="fine">Practical guidance from a practicing dentist in Tokyo. These notes do not replace an examination.</p>
 <p class="fine">This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.</p>
-<details id="dislodged-crown-or-filling-reality"><summary>When a filling or crown falls off: can the dentist put it back?</summary>
+<div id="crFilters" class="cr-filters" role="group" aria-label="Filter clinical guides by situation" hidden>
+<button type="button" class="btn" data-filter="all" aria-pressed="true">All (27)</button>
+<button type="button" class="btn" data-filter="pain" aria-pressed="false"><span>Pain &amp; Swelling<span class="cr-filter-ja" lang="ja">痛み・腫れ・急患</span></span></button>
+<button type="button" class="btn" data-filter="lost" aria-pressed="false"><span>Lost Crown / Denture<span class="cr-filter-ja" lang="ja">詰め物脱離・入れ歯</span></span></button>
+<button type="button" class="btn" data-filter="booking" aria-pressed="false"><span>Booking &amp; Cost<span class="cr-filter-ja" lang="ja">予約・初診・費用・保険</span></span></button>
+<button type="button" class="btn" data-filter="care" aria-pressed="false"><span>During &amp; After Care<span class="cr-filter-ja" lang="ja">治療中・術後の疑問</span></span></button>
+</div>
+<p id="crCount" class="fine cr-count" role="status" hidden></p>
+<article class="cr-entry" id="dislodged-crown-or-filling-reality" data-situations="pain lost">
+<h3><span class="cr-title">When a filling or crown falls off: can the dentist put it back?</span><span class="cr-ja" lang="ja">詰め物・被せ物が取れたら：そのまま戻せる場合と接着剤を避ける理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Keep the piece in a small rigid container (not wrapped in tissue, which gets thrown away accidentally) and bring it to the clinic. Never use household glue, and avoid chewing on that side.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 取れたものは捨てずに小さな硬い容器に入れて持参する（ティッシュに包むと誤って捨てやすいため注意）。市販の接着剤は絶対に使わず、受診までは反対側で噛む。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> A dentist can usually cement a dislodged crown right back on, and household superglue is a handy temporary fix.</p>
 <p><strong>What to know:</strong> In one Tokyo dentist’s experience, roughly 3 in 10 may be reusable as-is. That is a local impression, not a measured rate or a nationwide estimate. Decay, cracks, damage or poor fit can make a new restoration necessary. Household glue can leave the piece loose or raised, interfere with refitting and create a choking risk.</p>
-<p><strong>What you can do:</strong> Keep the piece in a small rigid container (not wrapped in tissue, which gets thrown away accidentally) and bring it to the clinic. Never use household glue, and avoid chewing on that side.</p>
-<details lang="ja"><summary>日本語：詰め物・被せ物が取れたら：そのまま戻せる場合と接着剤を避ける理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 取れた詰め物や銀歯は歯医者に持っていけば大抵そのまま付け直してもらえる。とりあえず市販の瞬間接着剤で止めておけばよい。</p>
 <p><strong>実際は：</strong> 東京の歯科医師一人の現場感覚では、そのまま戻せるのは約3割です。集計値や全国の目安ではありません。虫歯、歯の破折、外れた物の破損や適合不良があれば、作り直しが必要になることがあります。家庭用の接着剤を使うと、合わなくなったり、外れて誤飲・窒息につながったりするおそれがあります。</p>
-<p><strong>受診時のポイント：</strong> 取れたものは捨てずに小さな硬い容器に入れて持参する（ティッシュに包むと誤って捨てやすいため注意）。市販の接着剤は絶対に使わず、受診までは反対側で噛む。</p>
-</details></details>
-<details id="multi-visit-clinical-and-system-reasons"><summary>Why dental treatment in Japan takes multiple visits (clinical + operational realities)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="multi-visit-clinical-and-system-reasons" data-situations="booking care">
+<h3><span class="cr-title">Why dental treatment in Japan takes multiple visits (clinical + operational realities)</span><span class="cr-ja" lang="ja">日本の歯科治療が何回もかかる本当の理由（臨床・運用・制度のリアル）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Expect multi-visit care for root canals, crowns, or multiple cavities. If you have a strict travel deadline, mention it at the start so the dentist can prioritize realistically.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 根管治療や被せ物、複数本の治療は複数回かかるのが前提。滞在期間や旅行前などの制約がある場合は、最初に伝えて優先順位を相談する。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Japanese dentists split treatment into many short visits just to pad follow-up fees.</p>
 <p><strong>What to know:</strong> The reasons can be clinical as well as operational: allowing inflammation or drainage to settle, making a crown or denture in the lab, preserving bite reference points, keeping the source of post-treatment pain easier to identify, limiting temporary fillings, and scheduling care in blocks the clinic can accommodate. Insurance billing rules can also affect sequencing.</p>
-<p><strong>What you can do:</strong> Expect multi-visit care for root canals, crowns, or multiple cavities. If you have a strict travel deadline, mention it at the start so the dentist can prioritize realistically.</p>
-<details lang="ja"><summary>日本語：日本の歯科治療が何回もかかる本当の理由（臨床・運用・制度のリアル）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 日本の歯医者が何回も通わせるのは、再診料を稼ぐためにわざと引き延ばしているからである。</p>
 <p><strong>実際は：</strong> 複数回に分ける理由には、炎症や排膿が落ち着くのを待つ、技工物を作る、噛み合わせの基準を保つ、術後に痛む歯を判別しやすくする、仮詰めを増やしすぎない、医院の予約枠内で進める、などがあります。保険算定のルールも治療の順序に関係する場合があります。</p>
-<p><strong>受診時のポイント：</strong> 根管治療や被せ物、複数本の治療は複数回かかるのが前提。滞在期間や旅行前などの制約がある場合は、最初に伝えて優先順位を相談する。</p>
-</details></details>
-<details id="clinic-chairside-jargon"><summary>Chairside mini-glossary: German-origin &amp; Japanese dental abbreviations</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="clinic-chairside-jargon" data-situations="care">
+<h3><span class="cr-title">Chairside mini-glossary: German-origin &amp; Japanese dental abbreviations</span><span class="cr-ja" lang="ja">日本の歯科診療室で聞こえる専門用語・略語ミニ辞典</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Do not panic when hearing codes called out during exams—they are routine charting. Ask for a plain-language summary once the chair is raised.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 診察中に略語や数字が聞こえても通常の記録なので過度に不安になる必要はない。椅子が起きたタイミングで気軽に尋ねて問題ない。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Japanese dental staff use standard English medical terms chairside.</p>
 <p><strong>What to know:</strong> You may hear German-derived terms, English abbreviations and Japanese clinical shorthand. Inshō means a dental impression, dōyō means looseness, and some teams say batsui for stitch removal to distinguish it from basshi, tooth extraction. Usage can vary by clinic.</p>
-<p><strong>What you can do:</strong> Do not panic when hearing codes called out during exams—they are routine charting. Ask for a plain-language summary once the chair is raised.</p>
 <dl><dt><strong>C (C1–C4)</strong></dt><dd>Caries / cavity stage</dd><dt><strong>P</strong></dt><dd>Periodontitis / gum disease</dd><dt><strong>Pul / Per</strong></dt><dd>Pulpitis (nerve inflammation) / Periapical periodontitis (root-tip inflammation)</dd><dt><strong>TEK (テック)</strong></dt><dd>Temporary crown (German: Temporäre Krone)</dd><dt><strong>CR</strong></dt><dd>Composite Resin (white filling)</dd><dt><strong>EXT</strong></dt><dd>Tooth extraction</dd><dt><strong>印象 (Insho)</strong></dt><dd>Dental impression / mold</dd><dt><strong>動揺 (Doyo)</strong></dt><dd>Tooth mobility / looseness</dd><dt><strong>バイト (Bite)</strong></dt><dd>Occlusion / bite alignment</dd></dl>
-<details lang="ja"><summary>日本語：日本の歯科診療室で聞こえる専門用語・略語ミニ辞典</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 日本の歯科診療室では、一般的な英語の医療用語が使われている。</p>
 <p><strong>実際は：</strong> ドイツ語由来の言葉、英語の略語、日本語の専門用語が混在します。「印象」は型取り、「動揺」は歯のぐらつき、「バイト」は噛み合わせを指します。抜歯（ばっし）との聞き違いを避け、抜糸を「ばつい」と呼ぶ場合もあります。呼び方は医院によって異なります。</p>
-<p><strong>受診時のポイント：</strong> 診察中に略語や数字が聞こえても通常の記録なので過度に不安になる必要はない。椅子が起きたタイミングで気軽に尋ねて問題ない。</p>
 <dl><dt><strong>C (C1–C4)</strong></dt><dd>虫歯（数字が大きいほど進行）</dd><dt><strong>P</strong></dt><dd>歯周病</dd><dt><strong>Pul / Per</strong></dt><dd>歯髄炎（神経の炎症）／根尖性歯周炎（根の先の炎症）</dd><dt><strong>TEK (テック)</strong></dt><dd>仮歯</dd><dt><strong>CR</strong></dt><dd>白い樹脂の詰め物</dd><dt><strong>EXT</strong></dt><dd>抜歯</dd><dt><strong>印象 (Insho)</strong></dt><dd>歯の型取り</dd><dt><strong>動揺 (Doyo)</strong></dt><dd>歯のぐらつき</dd><dt><strong>バイト (Bite)</strong></dt><dd>噛み合わせ</dd></dl>
-</details></details>
-<details id="scaling-before-cavity-treatment"><summary>Why a Japanese dentist may clean tartar before fixing your cavity</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="scaling-before-cavity-treatment" data-situations="care">
+<h3><span class="cr-title">Why a Japanese dentist may clean tartar before fixing your cavity</span><span class="cr-ja" lang="ja">「虫歯で行ったのに歯石を取られた」の臨床的・制度的理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Ask how the gum treatment relates to the planned repair. If one tooth is urgent or you are leaving soon, ask what can be prioritized.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 歯ぐきの処置が予定している治療にどう関係するかを尋ねてください。急ぐ歯がある場合や滞在日数が短い場合は、何を優先できるか相談しましょう。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Cleaning tartar when you only came for a cavity is an unnecessary upsell.</p>
 <p><strong>What to know:</strong> In some cases, tartar and inflamed or bleeding gums make it harder to keep the area dry for bonding, take an accurate impression, or work around a crown margin. Periodontal care may also be planned across the mouth. This does not mean every cavity requires cleaning first.</p>
-<p><strong>What you can do:</strong> Ask how the gum treatment relates to the planned repair. If one tooth is urgent or you are leaving soon, ask what can be prioritized.</p>
-<details lang="ja"><summary>日本語：「虫歯で行ったのに歯石を取られた」の臨床的・制度的理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 虫歯だけ治してほしいのに歯石を取られるのは、不要な処置を上乗せされているからである。</p>
 <p><strong>実際は：</strong> 歯石や歯ぐきの腫れ・出血があると、接着時に患部を乾燥させる、正確に型を取る、かぶせ物の境目を処置するといった作業が難しい場合があります。歯周病は口全体を見ながら治療を計画することがありますが、すべての虫歯で歯石除去が先になるわけではありません。</p>
-<p><strong>受診時のポイント：</strong> 歯ぐきの処置が予定している治療にどう関係するかを尋ねてください。急ぐ歯がある場合や滞在日数が短い場合は、何を優先できるか相談しましょう。</p>
-</details></details>
-<details id="root-canal-interruption-risk"><summary>Root canal treatment: why pain relief is not a safe stopping point</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="root-canal-interruption-risk" data-situations="pain care">
+<h3><span class="cr-title">Root canal treatment: why pain relief is not a safe stopping point</span><span class="cr-ja" lang="ja">根管治療：痛みが引いても自己判断で中断しない理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Do not stop root canal visits just because pain disappears. If travel or schedule forces a gap, ask your dentist how far to complete before pausing.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 痛みが引いても自己判断で通院をやめないこと。出張や帰国などでどうしても間が空く場合は、どこまで進めておくべきか事前に歯科医師へ相談する。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Once the tooth stops hurting after the first root canal visit, it is safe to pause treatment until you have time.</p>
 <p><strong>What to know:</strong> A tooth can feel better before root canal care and the final restoration are complete. Leaving a temporary seal or an unprotected tooth for too long can increase the risk of leakage, reinfection or fracture. The right interim plan depends on the tooth and stage of treatment; a core or post does not make pausing automatically safe.</p>
-<p><strong>What you can do:</strong> Do not stop root canal visits just because pain disappears. If travel or schedule forces a gap, ask your dentist how far to complete before pausing.</p>
-<details lang="ja"><summary>日本語：根管治療：痛みが引いても自己判断で中断しない理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 最初の治療で痛みが引いたなら、忙しければしばらく放置しても大丈夫である。</p>
 <p><strong>実際は：</strong> 痛みが引いても、根管治療や最終的な修復が終わったとは限りません。仮蓋のまま、または歯を十分に保護しないまま間が空くと、再感染や破折のリスクが高まります。やむを得ず間が空く場合の対応は歯や治療段階によって異なり、土台を入れたから安全に中断できるとは限りません。</p>
-<p><strong>受診時のポイント：</strong> 痛みが引いても自己判断で通院をやめないこと。出張や帰国などでどうしても間が空く場合は、どこまで進めておくべきか事前に歯科医師へ相談する。</p>
-</details></details>
-<details id="patient-cooperation-tips"><summary>In the dental chair: why relaxing beats trying to &#x27;help&#x27; with your tongue or head</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="patient-cooperation-tips" data-situations="care">
+<h3><span class="cr-title">In the dental chair: why relaxing beats trying to &#x27;help&#x27; with your tongue or head</span><span class="cr-ja" lang="ja">治療をスムーズに進めるコツ（舌をよけない・引っ張られても顔を向けない）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Relax your shoulders and mouth as much as you can. Tell the team about concerns such as gagging or jaw fatigue, follow their instructions and agree on a signal to pause, such as raising your left hand if the team suggests it.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 肩や口の力を抜き、嘔吐反射やあごの疲れなど気になることは伝えてください。舌や顔の位置は歯科医師の指示に従い、痛みや苦しさがあるときの合図は事前に確認します。左手を挙げるのは一例です。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Actively pulling your tongue back or turning your head toward the dentist&#x27;s hand helps them see better.</p>
 <p><strong>What to know:</strong> Trying to pull your tongue away actually tenses and raises the base of the tongue, making it harder to work around. Similarly, turning your head when the dentist retracts your cheek shifts the working angle. Relaxing your mouth and face straight ahead makes millimeter-level procedures much smoother.</p>
-<p><strong>What you can do:</strong> Relax your shoulders and mouth as much as you can. Tell the team about concerns such as gagging or jaw fatigue, follow their instructions and agree on a signal to pause, such as raising your left hand if the team suggests it.</p>
-<details lang="ja"><summary>日本語：治療をスムーズに進めるコツ（舌をよけない・引っ張られても顔を向けない）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 良かれと思って自分で舌をよけたり、頬を引っ張られた方に顔を向けたりした方が治療しやすい。</p>
 <p><strong>実際は：</strong> 自分で舌をよけようとすると逆に舌の付け根が盛り上がって処置の邪魔になる。また、頬を引っ張られた際にそちらへ顔を向けると視野がずれてしまう。力を抜いてまっすぐ向き、舌や頬のコントロールは歯科医師に任せるのが最もスムーズ。</p>
-<p><strong>受診時のポイント：</strong> 肩や口の力を抜き、嘔吐反射やあごの疲れなど気になることは伝えてください。舌や顔の位置は歯科医師の指示に従い、痛みや苦しさがあるときの合図は事前に確認します。左手を挙げるのは一例です。</p>
-</details></details>
-<details id="clinic-cancellation-etiquette"><summary>Cancelling or rescheduling in Japan: what clinics actually dislike vs. what is totally fine</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="clinic-cancellation-etiquette" data-situations="booking">
+<h3><span class="cr-title">Cancelling or rescheduling in Japan: what clinics actually dislike vs. what is totally fine</span><span class="cr-ja" lang="ja">歯医者の予約キャンセル・変更のリアル（医院が本当に困ること・気にしなくていいこと）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> If you cannot make it due to illness or sudden plans, call the clinic without worrying—even last minute is far better than a no-show or silently dropping out of treatment.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 体調不良や急用ができたら、直前であっても気にせず電話で連絡する。無断キャンセルや通院中断よりずっと助かる。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Any last-minute cancellation will make the clinic angry, so it is awkward to call.</p>
 <p><strong>What to know:</strong> What Japanese dental clinics dislike most is a no-show (cancelling without calling), followed by repeated habitual cancellations/changes. A one-off last-minute cancellation due to sudden illness or unavoidable circumstances is completely understandable and will not make the clinic resent you.</p>
-<p><strong>What you can do:</strong> If you cannot make it due to illness or sudden plans, call the clinic without worrying—even last minute is far better than a no-show or silently dropping out of treatment.</p>
-<details lang="ja"><summary>日本語：歯医者の予約キャンセル・変更のリアル（医院が本当に困ること・気にしなくていいこと）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 直前キャンセルをすると医院に嫌われるため、気まずくて連絡しづらい。</p>
 <p><strong>実際は：</strong> 歯科医院が最も困るのは「無断キャンセル」、次が「頻回のキャンセル・変更」。体調不良などのやむを得ない単発の直前キャンセルは仕方のないことなので、嫌われる心配をする必要はない。</p>
-<p><strong>受診時のポイント：</strong> 体調不良や急用ができたら、直前であっても気にせず電話で連絡する。無断キャンセルや通院中断よりずっと助かる。</p>
-</details></details>
-<details id="sunday-closures-and-holiday-clinics"><summary>Why most Japanese dental clinics close on Sundays (and how municipal holiday clinics work)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="sunday-closures-and-holiday-clinics" data-situations="pain booking">
+<h3><span class="cr-title">Why most Japanese dental clinics close on Sundays (and how municipal holiday clinics work)</span><span class="cr-ja" lang="ja">日本の歯科医院が日曜休診の理由と、自治体「休日当番医」の活用</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> On Sundays/holidays, check station/mall dental clinics or the nearest municipal holiday emergency dental clinic (call ahead and expect emergency stabilization rather than full cosmetic/definitive care).</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 日曜・祝日は駅ビル・商業施設内の歯科か、最寄りの自治体「休日歯科応急診療所／休日当番医」を利用する（受診前に電話確認し、基本は応急処置になる点を想定しておく）。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Municipal holiday emergency dental clinics are only for registered local residents.</p>
 <p><strong>What to know:</strong> Many neighborhood clinics close on Sundays. A Tokyo dentist’s local observation is that Saturday mornings can be busier and that station or mall clinics may offer Sunday hours. Some municipalities offer holiday urgent dental care at a dedicated center or a rotating clinic. Non-residents may be accepted, but eligibility, hours and booking rules vary.</p>
-<p><strong>What you can do:</strong> On Sundays/holidays, check station/mall dental clinics or the nearest municipal holiday emergency dental clinic (call ahead and expect emergency stabilization rather than full cosmetic/definitive care).</p>
-<details lang="ja"><summary>日本語：日本の歯科医院が日曜休診の理由と、自治体「休日当番医」の活用</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 自治体の休日当番医（休日歯科応急診療所）はその市区町村の住民しか受診できない。</p>
 <p><strong>実際は：</strong> 町の歯科医院では日曜休診が多く、土曜午前は混みやすい一方、駅や商業施設内では日曜診療の選択肢もある、という現場の観察です。自治体によっては固定の休日診療所や当番医が応急処置を行います。住民以外でも受診できることがありますが、対象・時間・予約方法は地域によって異なります。</p>
-<p><strong>受診時のポイント：</strong> 日曜・祝日は駅ビル・商業施設内の歯科か、最寄りの自治体「休日歯科応急診療所／休日当番医」を利用する（受診前に電話確認し、基本は応急処置になる点を想定しておく）。</p>
-</details></details>
-<details id="overseas-implant-repair-limit"><summary>The reality of overseas dental implant trouble in Japan: mechanical repair vs. inflammation care</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="overseas-implant-repair-limit" data-situations="pain lost care">
+<h3><span class="cr-title">The reality of overseas dental implant trouble in Japan: mechanical repair vs. inflammation care</span><span class="cr-ja" lang="ja">訪日外国人のインプラントトラブルの現実（機械的修理の難しさと、炎症対応との違い）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Bring your implant card or operative records if available. Call ahead and explain whether it is loose, painful or swollen. Seek prompt assessment; plan mechanical follow-up with the treating dentist when safe, but do not wait until you return home if symptoms worsen.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> インプラントカードや治療記録があれば持参し、ぐらつき、痛み、腫れの有無を電話で伝えてください。早めに診察を受け、機械的な修理は安全に待てると歯科医師が判断した場合に限り、かかりつけ医と調整してください。症状が悪化する場合は帰国まで待たないでください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> As long as you know your implant brand, most Japanese dental clinics can tighten or repair it.</p>
 <p><strong>What to know:</strong> Knowing the brand helps, but mechanical repairs may require the exact implant system, compatible tools or parts, and a clinic experienced with it. Language support can further narrow the options. A dentist may still be able to assess symptoms or offer urgent care even when repair is not available. Antibiotics are not a routine substitute for evaluation or treatment.</p>
-<p><strong>What you can do:</strong> Bring your implant card or operative records if available. Call ahead and explain whether it is loose, painful or swollen. Seek prompt assessment; plan mechanical follow-up with the treating dentist when safe, but do not wait until you return home if symptoms worsen.</p>
-<details lang="ja"><summary>日本語：訪日外国人のインプラントトラブルの現実（機械的修理の難しさと、炎症対応との違い）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> インプラントのメーカー名さえ分かれば、日本の歯科医院でも普通にネジ締めや修理をしてもらえる。</p>
 <p><strong>実際は：</strong> メーカー名は役立ちますが、機械的な修理には正確な規格、対応する専用器具や部品、その規格を扱える医院が必要な場合があります。言語対応も選択肢を狭めます。一方、修理ができなくても、痛みや腫れの診察・応急対応が可能なことがあります。抗菌薬は診察や処置に代わるものではありません。</p>
-<p><strong>受診時のポイント：</strong> インプラントカードや治療記録があれば持参し、ぐらつき、痛み、腫れの有無を電話で伝えてください。早めに診察を受け、機械的な修理は安全に待てると歯科医師が判断した場合に限り、かかりつけ医と調整してください。症状が悪化する場合は帰国まで待たないでください。</p>
-</details></details>
-<details id="bite-check-use-back-teeth"><summary>Bite checks: close the way you normally do</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="bite-check-use-back-teeth" data-situations="care">
+<h3><span class="cr-title">Bite checks: close the way you normally do</span><span class="cr-ja" lang="ja">前歯の治療でも、噛み合わせの確認は普段どおりに</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Close naturally and follow the dentist’s instructions for how to tap or move your jaw. Do not force it or bite through pain; tell the dentist if it hurts.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 普段どおりに噛み、噛む強さやあごの動かし方は歯科医師の指示に従ってください。無理に強く噛まず、痛む場合は伝えましょう。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> During front-tooth treatment, &#x27;bite down&#x27; means touching the edges of your front teeth together, and you should only tap the red articulating paper very lightly.</p>
 <p><strong>What to know:</strong> When checking your everyday bite, the dentist usually wants you to close the way you normally do, not deliberately line up the edges of your front teeth. The colored strip marks contact points; it does not measure the height of a filling. The dentist may ask for a different movement to check other contacts.</p>
-<p><strong>What you can do:</strong> Close naturally and follow the dentist’s instructions for how to tap or move your jaw. Do not force it or bite through pain; tell the dentist if it hurts.</p>
-<details lang="ja"><summary>日本語：前歯の治療でも、噛み合わせの確認は普段どおりに</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 前歯を治療している時に「噛んでください」と言われたら前歯の先同士を合わせるものだと思っている。また、赤い紙はそっと軽く触れればよい。</p>
 <p><strong>実際は：</strong> 普段の噛み合わせを確認する際は、前歯の先をわざと合わせず、いつもの位置で噛みます。赤や青の咬合紙は歯が当たる場所を示すもので、詰め物の高さを直接測るものではありません。別の当たり方を確認するため、あごを動かすよう指示されることもあります。</p>
-<p><strong>受診時のポイント：</strong> 普段どおりに噛み、噛む強さやあごの動かし方は歯科医師の指示に従ってください。無理に強く噛まず、痛む場合は伝えましょう。</p>
-</details></details>
-<details id="dont-lick-tooth-and-mouth-opening"><summary>During treatment: leave the tooth alone and open comfortably</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="dont-lick-tooth-and-mouth-opening" data-situations="care">
+<h3><span class="cr-title">During treatment: leave the tooth alone and open comfortably</span><span class="cr-ja" lang="ja">治療中に歯をなめない理由と、無理のない口の開け方</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Avoid touching the tooth during treatment. Open comfortably and wider when asked, as you are able. Use the agreed signal if your jaw hurts or you need a break.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 治療中はその歯をなるべく舌で触らず、無理のない範囲で開けてください。必要なときは指示に合わせ、あごが痛いときや休みたいときは合図してください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Checking a freshly drilled tooth with your tongue is harmless, and you must force your mouth open to 100% the entire time.</p>
 <p><strong>What to know:</strong> The dental team may need to keep the tooth dry during bonding. Touching it with your tongue can introduce saliva or get in the way. Forcing your jaw wide open throughout the visit can make it tire sooner.</p>
-<p><strong>What you can do:</strong> Avoid touching the tooth during treatment. Open comfortably and wider when asked, as you are able. Use the agreed signal if your jaw hurts or you need a break.</p>
-<details lang="ja"><summary>日本語：治療中に歯をなめない理由と、無理のない口の開け方</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 削った歯の感触が気になって舌で触っても大した問題はない。また、治療中はずっと限界まで大きく口を開け続けなければならない。</p>
 <p><strong>実際は：</strong> 詰め物などを接着する際には、歯を乾いた状態に保つ必要がある場合があります。舌で触れると唾液が付いたり、視野を遮ったりします。最初から口を限界まで開け続けると、あごが疲れやすくなります。</p>
-<p><strong>受診時のポイント：</strong> 治療中はその歯をなるべく舌で触らず、無理のない範囲で開けてください。必要なときは指示に合わせ、あごが痛いときや休みたいときは合図してください。</p>
-</details></details>
-<details id="treatment-post-filling-pain"><summary>Why a painless tooth can hurt AFTER a filling (nerve-preservation uncertainty)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="treatment-post-filling-pain" data-situations="pain care">
+<h3><span class="cr-title">Why a painless tooth can hurt AFTER a filling (nerve-preservation uncertainty)</span><span class="cr-ja" lang="ja">痛くなかった歯が治療後にしみたり痛んだりする理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Mild sensitivity may settle, but contact the treating clinic promptly if pain worsens, wakes you at night, or is sharp when you bite. The dentist can reassess the tooth and bite.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 軽いしみは落ち着くこともありますが、痛みが強まる、夜間に目が覚める、噛むと鋭く痛む場合は、早めに処置を受けた医院へ連絡し、歯や噛み合わせを確認してもらってください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a tooth starts hurting after a filling, the pain alone proves something went wrong.</p>
 <p><strong>What to know:</strong> Deep decay can reach close to the nerve without causing pain. To preserve tooth longevity, Japanese dentists often try minimally invasive treatment (keeping the nerve alive rather than immediately performing a root canal). Because nerve recovery cannot be predicted with 100% certainty, temporary sensitivity—or eventually needing a root canal—can happen even after proper treatment.</p>
-<p><strong>What you can do:</strong> Mild sensitivity may settle, but contact the treating clinic promptly if pain worsens, wakes you at night, or is sharp when you bite. The dentist can reassess the tooth and bite.</p>
-<details lang="ja"><summary>日本語：痛くなかった歯が治療後にしみたり痛んだりする理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 治療後に痛みが出たことだけで、治療の失敗と分かる。</p>
 <p><strong>実際は：</strong> 深い虫歯は神経の近くまで進行していても無症状のことがある。歯の寿命を守るため、歯科医師は安易に神経を取らず保存を試みることが多いが、術後の神経の反応を100%予見することは不可能。適切な処置を行っても、一時的な知覚過敏や、結果的に神経を取る処置が必要になるケースは臨床上起こり得る。</p>
-<p><strong>受診時のポイント：</strong> 軽いしみは落ち着くこともありますが、痛みが強まる、夜間に目が覚める、噛むと鋭く痛む場合は、早めに処置を受けた医院へ連絡し、歯や噛み合わせを確認してもらってください。</p>
-</details></details>
-<details id="japanese-shoshin-revisit-definition"><summary>How &#x27;Shoshin&#x27; (initial visit fee) works in Japan when returning to a previous clinic</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="japanese-shoshin-revisit-definition" data-situations="booking">
+<h3><span class="cr-title">How &#x27;Shoshin&#x27; (initial visit fee) works in Japan when returning to a previous clinic</span><span class="cr-ja" lang="ja">日本の歯科における「初診」の定義と、電話予約時の伝え方</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> When booking at a clinic you have visited before after a long gap, say &#x27;I have been there before, though it has been a while&#x27; rather than just &#x27;I am a new patient (Shoshin).&#x27;</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 以前通ったことがある医院へ久しぶりに予約する際は、「初診です」ではなく「以前かかったことがあるのですが、久しぶりで…」と伝えると受付がスムーズ。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If you have visited a clinic once before, returning years later still counts as a follow-up visit (&#x27;Saishin&#x27;).</p>
 <p><strong>What to know:</strong> An initial-visit charge under Japanese public insurance does not necessarily mean you are a new patient at that clinic. A return visit can be billed as an initial visit in some circumstances. The time since your last visit is not enough by itself to determine billing; ongoing treatment and management can affect the classification.</p>
-<p><strong>What you can do:</strong> When booking at a clinic you have visited before after a long gap, say &#x27;I have been there before, though it has been a while&#x27; rather than just &#x27;I am a new patient (Shoshin).&#x27;</p>
-<details lang="ja"><summary>日本語：日本の歯科における「初診」の定義と、電話予約時の伝え方</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 一度でも行ったことがある歯科医院なら、数年ぶりに行っても「再診」扱いになる。</p>
 <p><strong>実際は：</strong> 保険診療の「初診」と、受付でいう「初めて来院する方」は同じ意味ではありません。受診歴がある医院でも初診料が算定される場合がありますが、経過した月数だけでは決まりません。治療や管理の継続状況などによって扱いが異なります。</p>
-<p><strong>受診時のポイント：</strong> 以前通ったことがある医院へ久しぶりに予約する際は、「初診です」ではなく「以前かかったことがあるのですが、久しぶりで…」と伝えると受付がスムーズ。</p>
-</details></details>
-<details id="clinic-hopping-and-initial-adjustments"><summary>Discomfort after treatment: start with the clinic that knows your case</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="clinic-hopping-and-initial-adjustments" data-situations="pain lost care">
+<h3><span class="cr-title">Discomfort after treatment: start with the clinic that knows your case</span><span class="cr-ja" lang="ja">治療後に違和感があるときは、まず処置を受けた医院に相談</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Contact the treating clinic if the filling, crown or denture feels high or uncomfortable. A second opinion is reasonable if concerns remain. If you cannot reach that clinic and symptoms are urgent or worsening, seek care elsewhere without delay.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 詰め物・被せ物・入れ歯の高さや違和感が気になるときは、処置を受けた医院へ連絡してください。疑問が残る場合は別の歯科医師に相談しても構いません。急を要する症状や悪化があり、元の医院につながらない場合は、別の医療機関へ早めに相談してください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a new filling or denture feels slightly off, it is safer to go to a different dentist for a second opinion.</p>
 <p><strong>What to know:</strong> A new clinic may not automatically have your X-rays or treatment records, so a fresh assessment may be necessary. The treating clinic already knows the procedure and can assess whether an adjustment would help. A referral or copies of records can help if you change clinics.</p>
-<p><strong>What you can do:</strong> Contact the treating clinic if the filling, crown or denture feels high or uncomfortable. A second opinion is reasonable if concerns remain. If you cannot reach that clinic and symptoms are urgent or worsening, seek care elsewhere without delay.</p>
-<details lang="ja"><summary>日本語：治療後に違和感があるときは、まず処置を受けた医院に相談</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 治療後に少し違和感があったら、別の歯医者に行って診てもらった方が確実。</p>
 <p><strong>実際は：</strong> 別の医院には、レントゲンや治療記録が自動で共有されるとは限らず、改めて診察が必要になる場合があります。処置を受けた医院なら経過を把握しており、調整が必要か判断しやすくなります。転院する際には紹介状や記録の写しが役立ちます。</p>
-<p><strong>受診時のポイント：</strong> 詰め物・被せ物・入れ歯の高さや違和感が気になるときは、処置を受けた医院へ連絡してください。疑問が残る場合は別の歯科医師に相談しても構いません。急を要する症状や悪化があり、元の医院につながらない場合は、別の医療機関へ早めに相談してください。</p>
-</details></details>
-<details id="tooth-left-right-orientation"><summary>Saying &#x27;left&#x27; or &#x27;right&#x27; tooth: always use your own left and right</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="tooth-left-right-orientation" data-situations="pain booking">
+<h3><span class="cr-title">Saying &#x27;left&#x27; or &#x27;right&#x27; tooth: always use your own left and right</span><span class="cr-ja" lang="ja">歯の「右・左」の伝え方（「自分から見て」はつけなくてOK）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Simply say &#x27;upper right back tooth&#x27; or &#x27;lower left&#x27; using your own left and right—no need to overthink the phrasing.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 「右の上の奥歯」「左の下」など、普段通りの自分の左右でそのまま伝えて問題ない。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Because the dentist faces you, you need to clarify &#x27;my right&#x27; or &#x27;your right&#x27; to avoid confusion.</p>
 <p><strong>What to know:</strong> Dental right and left refer to the patient’s own sides, regardless of where the dentist is sitting. Your right hand is on the same side as your right teeth.</p>
-<p><strong>What you can do:</strong> Simply say &#x27;upper right back tooth&#x27; or &#x27;lower left&#x27; using your own left and right—no need to overthink the phrasing.</p>
-<details lang="ja"><summary>日本語：歯の「右・左」の伝え方（「自分から見て」はつけなくてOK）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 歯科医師は自分と向かい合っているので、「自分から見て右」と言わないと左右が逆に伝わってしまう。</p>
 <p><strong>実際は：</strong> 歯の右・左は歯科医師がどこから見ていても患者さん自身が基準です。右手側が右の歯です。</p>
-<p><strong>受診時のポイント：</strong> 「右の上の奥歯」「左の下」など、普段通りの自分の左右でそのまま伝えて問題ない。</p>
-</details></details>
-<details id="denture-adjustment-wear-before-visit"><summary>Denture adjustment: bring the denture, but don’t wear it through severe pain</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="denture-adjustment-wear-before-visit" data-situations="pain lost care">
+<h3><span class="cr-title">Denture adjustment: bring the denture, but don’t wear it through severe pain</span><span class="cr-ja" lang="ja">入れ歯の調整：必ず持参し、強い痛みがあるなら無理に装着しない</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Bring your denture. If wearing it causes severe pain, or if it is broken or very loose, do not force it in. Call the clinic for advice before your appointment. Follow any specific instructions after an extraction.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 入れ歯は忘れずに持参してください。強く痛む、破損している、ひどく緩んでいる場合は無理に装着せず、受診前に医院に相談してください。抜歯直後などに個別の指示を受けている場合はそちらを優先してください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> You should take your dentures out before arriving to be helpful, or leave painful dentures out for days beforehand to rest your gums.</p>
 <p><strong>What to know:</strong> If a denture rubs, wearing it briefly before review may help the dentist see where it presses, if comfortable and consistent with your clinic’s instructions. How long to wear it depends on the problem and the clinic’s instructions. You can bring it in a container if you cannot wear it.</p>
-<p><strong>What you can do:</strong> Bring your denture. If wearing it causes severe pain, or if it is broken or very loose, do not force it in. Call the clinic for advice before your appointment. Follow any specific instructions after an extraction.</p>
-<details lang="ja"><summary>日本語：入れ歯の調整：必ず持参し、強い痛みがあるなら無理に装着しない</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 診察や調整の時はあらかじめ入れ歯を外しておいた方が親切。また、当たって痛い時は数日前から外して休ませてから行った方がよい。</p>
 <p><strong>実際は：</strong> 入れ歯が当たる場合、医院の指示に従って無理のない範囲で短時間装着しておくと、当たる場所が分かりやすいことがあります。装着時間は症状と医院の指示に応じて調整します。装着できないときは容器に入れて持参してください。</p>
-<p><strong>受診時のポイント：</strong> 入れ歯は忘れずに持参してください。強く痛む、破損している、ひどく緩んでいる場合は無理に装着せず、受診前に医院に相談してください。抜歯直後などに個別の指示を受けている場合はそちらを優先してください。</p>
-</details></details>
-<details id="why-dentists-blow-air-on-teeth"><summary>Why Japanese dentists blow air on your tooth during exams and treatment (3 clinical purposes)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="why-dentists-blow-air-on-teeth" data-situations="pain care">
+<h3><span class="cr-title">Why Japanese dentists blow air on your tooth during exams and treatment (3 clinical purposes)</span><span class="cr-ja" lang="ja">治療中に歯へ「風（エアー）」をかける3つの目的</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> If the air causes sharp sensitivity, do not hesitate to signal the dentist—they can adjust the angle or intensity.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 風がしみる時は我慢せず合図して構わない（歯科医師も風の当て方を調整できる）。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Dentists blow air on teeth just to clear dust—or to test if it hurts.</p>
 <p><strong>What to know:</strong> A short puff of air can help control moisture for bonding, clear saliva so the dentist can inspect the surface, or check how sensitive an area is. The amount of drying depends on the material and procedure. A reaction to air is a clue, not proof that the pulp is healthy or damaged.</p>
-<p><strong>What you can do:</strong> If the air causes sharp sensitivity, do not hesitate to signal the dentist—they can adjust the angle or intensity.</p>
-<details lang="ja"><summary>日本語：治療中に歯へ「風（エアー）」をかける3つの目的</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 歯に風を吹きかけるのは、ただゴミを吹き飛ばしているだけ（あるいは、しみるかどうか試して痛がらせている）。</p>
 <p><strong>実際は：</strong> 短く風をかけるのは、接着時の水分を調整する、唾液を除いて歯の表面を観察する、しみ方を確認するためです。乾燥の程度は材料や処置によって異なります。風への反応だけで歯の神経の状態を確定することはできません。</p>
-<p><strong>受診時のポイント：</strong> 風がしみる時は我慢せず合図して構わない（歯科医師も風の当て方を調整できる）。</p>
-</details></details>
-<details id="ultrasonic-scaler-safety"><summary>Ultrasonic cleaning: the tip vibrates instead of spinning</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="ultrasonic-scaler-safety" data-situations="care">
+<h3><span class="cr-title">Ultrasonic cleaning: the tip vibrates instead of spinning</span><span class="cr-ja" lang="ja">歯石取りの機械は回転する刃ではなく、先端が細かく振動する</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> The sound and vibration can be unsettling. If you feel pain or want a pause, signal the dental team rather than moving suddenly. Contact the clinic if bleeding persists or concerns you.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 音や振動が気になっても、急に動かず、痛みや休憩の希望は合図してください。出血が続く場合や気になる場合は医院に相談してください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> The pointed tip of a dental cleaning machine spins like a blade and will slice your tongue or gums if it touches them.</p>
 <p><strong>What to know:</strong> An ultrasonic scaler loosens tartar using a rapidly vibrating tip, with water for cooling and flushing. It is not a rotating blade. Gum inflammation can make bleeding more likely during cleaning, but the instrument can still irritate or injure soft tissue.</p>
-<p><strong>What you can do:</strong> The sound and vibration can be unsettling. If you feel pain or want a pause, signal the dental team rather than moving suddenly. Contact the clinic if bleeding persists or concerns you.</p>
-<details lang="ja"><summary>日本語：歯石取りの機械は回転する刃ではなく、先端が細かく振動する</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 歯石を取る機械（超音波スケーラー）の先は尖って回転しているため、舌や歯ぐきに当たると切れて出血してしまう。</p>
 <p><strong>実際は：</strong> 超音波スケーラーは先端の細かい振動で歯石を取り、水で冷却・洗浄する器具です。回転する刃ではありません。炎症のある歯ぐきは出血しやすくなりますが、器具が粘膜を刺激したり傷つけたりする可能性もあります。</p>
-<p><strong>受診時のポイント：</strong> 音や振動が気になっても、急に動かず、痛みや休憩の希望は合図してください。出血が続く場合や気になる場合は医院に相談してください。</p>
-</details></details>
-<details id="dental-molds-not-stored-long-term"><summary>Do Japanese dental clinics keep your old dental molds on file?</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="dental-molds-not-stored-long-term" data-situations="lost care">
+<h3><span class="cr-title">Do Japanese dental clinics keep your old dental molds on file?</span><span class="cr-ja" lang="ja">過去に取った「歯の型（模型）」は歯科医院に保存してある？</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Bring the broken or ill-fitting item if you still have it. Ask whether the clinic needs a fresh impression or scan; that depends on what is being made and how your mouth has changed.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 破損した物や合わなくなった物があれば持参してください。作り直す物や口の状態によっては、新しく型を取る、またはスキャンする必要があります。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> Clinics store your stone dental models indefinitely, so if a crown or nightguard breaks, they can remake it immediately from the old mold.</p>
 <p><strong>What to know:</strong> A clinic may not have your old plaster model or digital scan. Retention varies by clinic and by record type. Physical models take space and can chip; more importantly, your teeth, bite or gums may have changed since the model was made.</p>
-<p><strong>What you can do:</strong> Bring the broken or ill-fitting item if you still have it. Ask whether the clinic needs a fresh impression or scan; that depends on what is being made and how your mouth has changed.</p>
-<details lang="ja"><summary>日本語：過去に取った「歯の型（模型）」は歯科医院に保存してある？</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 一度取った歯の型や石膏模型は医院にずっと保管されていて、詰め物が取れたら同じ型からすぐ作り直せる。</p>
 <p><strong>実際は：</strong> 以前の石膏模型やデジタルデータが残っているとは限りません。保存の扱いは医院や記録の種類によって異なります。模型の置き場所や破損の問題に加え、前回から歯の位置、噛み合わせ、歯ぐきの形が変わっている場合があります。</p>
-<p><strong>受診時のポイント：</strong> 破損した物や合わなくなった物があれば持参してください。作り直す物や口の状態によっては、新しく型を取る、またはスキャンする必要があります。</p>
-</details></details>
-<details id="root-tip-abscess-not-brushing-fault"><summary>A gum bump near a root-treated tooth is not proof of poor brushing</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="root-tip-abscess-not-brushing-fault" data-situations="pain care">
+<h3><span class="cr-title">A gum bump near a root-treated tooth is not proof of poor brushing</span><span class="cr-ja" lang="ja">根管治療をした歯の近くの膿やできものは、歯みがき不足と決めつけない</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Even if it does not hurt, contact a dentist promptly. They can examine it and decide whether imaging is needed. Seek urgent care for facial swelling, fever or difficulty swallowing; call 119 in Japan for breathing trouble or inability to swallow saliva.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 痛みがなくても早めに歯科を受診し、必要な検査を相談してください。顔の腫れ・発熱・飲み込みにくさがあれば早急に医療機関へ。息苦しい、唾液が飲み込めない場合は日本では直ちに119番へ。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a pus bump (fistula) appears on your gums, it means you failed to brush well and caused a new cavity.</p>
 <p><strong>What to know:</strong> A small draining bump near a previously root-treated tooth can have several causes, including persistent or recurrent infection inside the tooth, leakage around a restoration, a root fracture, or a problem in the surrounding gums. Its appearance does not tell you the cause.</p>
-<p><strong>What you can do:</strong> Even if it does not hurt, contact a dentist promptly. They can examine it and decide whether imaging is needed. Seek urgent care for facial swelling, fever or difficulty swallowing; call 119 in Japan for breathing trouble or inability to swallow saliva.</p>
-<details lang="ja"><summary>日本語：根管治療をした歯の近くの膿やできものは、歯みがき不足と決めつけない</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 歯ぐきに膿の袋（フィステル等）ができたのは、毎日の歯磨きが足りず新しい虫歯を作ってしまったから。</p>
 <p><strong>実際は：</strong> 根管治療をした歯の近くの膿やできものには、根管内の感染の残存・再発、詰め物や被せ物の隙間、歯根の破折、周囲の歯ぐきの病気など複数の原因が考えられます。見た目だけでは原因を特定できません。</p>
-<p><strong>受診時のポイント：</strong> 痛みがなくても早めに歯科を受診し、必要な検査を相談してください。顔の腫れ・発熱・飲み込みにくさがあれば早急に医療機関へ。息苦しい、唾液が飲み込めない場合は日本では直ちに119番へ。</p>
-</details></details>
-<details id="why-phone-quotes-cannot-be-exact"><summary>Why clinics cannot quote exact visit counts or costs over the phone</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="why-phone-quotes-cannot-be-exact" data-situations="booking">
+<h3><span class="cr-title">Why clinics cannot quote exact visit counts or costs over the phone</span><span class="cr-ja" lang="ja">電話問い合わせで「治療回数や費用」を断言できない理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Share the main symptom, dates, travel deadline and budget when booking. Ask what the first visit may cost, then confirm the likely visit count and estimated total before agreeing to treatment.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 予約時に症状、希望日時、滞在期限や予算を伝えましょう。電話では初回の費用の目安を尋ね、診察後に通院回数と治療費の見込みを確認してから治療を決めてください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If you tell a clinic on the phone that you have &#x27;one cavity,&#x27; they should be able to give you an exact number of visits and price right away.</p>
 <p><strong>What to know:</strong> What feels like one cavity could need a straightforward filling, a lab-made restoration, root canal care, or different treatment if the cause is not decay. The clinic may be able to give an initial consultation fee or a rough range, but an exact plan needs an examination and any tests indicated.</p>
-<p><strong>What you can do:</strong> Share the main symptom, dates, travel deadline and budget when booking. Ask what the first visit may cost, then confirm the likely visit count and estimated total before agreeing to treatment.</p>
-<details lang="ja"><summary>日本語：電話問い合わせで「治療回数や費用」を断言できない理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 「虫歯1本なら何回・いくら」と電話口で聞けば、大体の回数と金額をすぐに教えてもらえるはず。</p>
 <p><strong>実際は：</strong> 「虫歯1本」と感じても、詰め物だけで済む場合、技工物が必要な場合、根管治療が必要な場合、そもそも虫歯ではない場合があります。初診費用や概算を案内できる医院もありますが、具体的な治療計画には診察と必要に応じた検査が必要です。</p>
-<p><strong>受診時のポイント：</strong> 予約時に症状、希望日時、滞在期限や予算を伝えましょう。電話では初回の費用の目安を尋ね、診察後に通院回数と治療費の見込みを確認してから治療を決めてください。</p>
-</details></details>
-<details id="dental-xray-limitations"><summary>Dental X-rays are not omnipotent: what may not show up (and why &#x27;watch and wait&#x27; happens)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="dental-xray-limitations" data-situations="pain care">
+<h3><span class="cr-title">Dental X-rays are not omnipotent: what may not show up (and why &#x27;watch and wait&#x27; happens)</span><span class="cr-ja" lang="ja">レントゲンは万能ではない（写らないもの・経過観察になる理由）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> If pain persists or changes after a normal-looking X-ray, contact the dentist for reassessment. Follow any agreed review timing, and seek care sooner if symptoms worsen.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> レントゲンで異常が見えなくても痛みが続いたり変化したりしたら、歯科医師に連絡して再評価を相談してください。経過観察中でも悪化した場合は予定を待たず相談しましょう。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a dental X-ray looks normal, there is 100% nothing wrong with the tooth.</p>
 <p><strong>What to know:</strong> A standard dental X-ray is a two-dimensional view. Overlapping structures, metal restorations, subtle cracks or early changes may make a problem hard to see. The dentist combines imaging with symptoms and examination findings to decide whether monitoring or further assessment makes sense.</p>
-<p><strong>What you can do:</strong> If pain persists or changes after a normal-looking X-ray, contact the dentist for reassessment. Follow any agreed review timing, and seek care sooner if symptoms worsen.</p>
-<details lang="ja"><summary>日本語：レントゲンは万能ではない（写らないもの・経過観察になる理由）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> レントゲンを撮れば、歯の痛みや異常の原因はすべて100%はっきり写る。</p>
 <p><strong>実際は：</strong> 通常の歯科レントゲンは二次元の画像です。構造の重なりや金属の修復物、ごく細い亀裂や初期の変化などがあると判別しにくいことがあります。歯科医師は画像だけでなく症状や診察所見も合わせ、経過観察か、さらに評価が必要かを判断します。</p>
-<p><strong>受診時のポイント：</strong> レントゲンで異常が見えなくても痛みが続いたり変化したりしたら、歯科医師に連絡して再評価を相談してください。経過観察中でも悪化した場合は予定を待たず相談しましょう。</p>
-</details></details>
-<details id="longer-adjustments-mean-precision"><summary>Why bite adjustments take time and impressions may feel firm</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="longer-adjustments-mean-precision" data-situations="lost care">
+<h3><span class="cr-title">Why bite adjustments take time and impressions may feel firm</span><span class="cr-ja" lang="ja">噛み合わせの調整に時間がかかる理由と、型取りの圧迫感</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> If you feel pain, gagging or need a break, let the team know using the signal you agreed on. You can also ask what the dentist is checking.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 痛みや吐き気がある、休憩したい、といったときは、事前に確認した合図でスタッフに伝えてください。何を確認しているのか聞いても構いません。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a denture impression feels firm or a bite adjustment takes 30 minutes, the dentist must be clumsy or inefficient.</p>
 <p><strong>What to know:</strong> A bite adjustment can involve several rounds of checking, making a small change and checking again. An impression tray can feel firm while the dentist holds it steady; the amount of pressure depends on the technique and the area being recorded. Time or pressure alone is not a measure of skill or accuracy.</p>
-<p><strong>What you can do:</strong> If you feel pain, gagging or need a break, let the team know using the signal you agreed on. You can also ask what the dentist is checking.</p>
-<details lang="ja"><summary>日本語：噛み合わせの調整に時間がかかる理由と、型取りの圧迫感</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 入れ歯の型取りで強く押さえられたり、噛み合わせ調整だけで30分もかかったりするのは、手際が悪い（ヤブ医者）からである。</p>
 <p><strong>実際は：</strong> 噛み合わせは、当たりを確認して少しずつ調整し、再確認するため、時間がかかることがあります。型取りの器具を固定すると圧迫感が出ることがありますが、加える圧は方法や部位によって異なります。時間や圧迫感だけで、技術や精度は判断できません。</p>
-<p><strong>受診時のポイント：</strong> 痛みや吐き気がある、休憩したい、といったときは、事前に確認した合図でスタッフに伝えてください。何を確認しているのか聞いても構いません。</p>
-</details></details>
-<details id="everyday-vs-dental-terminology"><summary>Everyday words vs. dental meanings (&#x27;Sashiba&#x27; and &#x27;Infection&#x27;)</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="everyday-vs-dental-terminology" data-situations="lost care">
+<h3><span class="cr-title">Everyday words vs. dental meanings (&#x27;Sashiba&#x27; and &#x27;Infection&#x27;)</span><span class="cr-ja" lang="ja">一般語と歯科用語のズレ（「差し歯」「感染」など）</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Use ordinary words, such as “the tooth that was capped before.” If you hear “infection,” ask where it is and what follow-up or precautions you need.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 「前に治した被せ物」など、普段の言葉で十分です。「感染」と言われたら、どこに起きているのか、どんな治療や注意が必要なのかを尋ねてください。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> &#x27;Sashiba&#x27; (capped/post tooth) refers to one specific treatment, and being told you have a &#x27;dental infection (kansen)&#x27; means you have a contagious illness that can spread to family members.</p>
 <p><strong>What to know:</strong> In everyday Japanese, sashiba may refer loosely to a crown or other replacement, including a bridge or implant. The dental team may need to check what is actually there. When a dentist says kansen about a tooth or root canal, they usually mean an infection in or around that tooth, not a flu-like contagious illness. The exact meaning depends on the diagnosis.</p>
-<p><strong>What you can do:</strong> Use ordinary words, such as “the tooth that was capped before.” If you hear “infection,” ask where it is and what follow-up or precautions you need.</p>
-<details lang="ja"><summary>日本語：一般語と歯科用語のズレ（「差し歯」「感染」など）</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 被せ物全般を「差し歯」と呼んで通じるし、歯科医師に「感染しています」と言われたら、家族にうつる感染症にかかったということ。</p>
 <p><strong>実際は：</strong> 日常会話の「差し歯」は、被せ物だけでなくブリッジやインプラントを指すこともあり、歯科医院では実際の状態を確認します。歯や根管について「感染」と言われた場合は、通常はその歯の内部や周囲の感染を指し、インフルエンザのような感染症という意味ではありません。正確な意味は診断によって異なります。</p>
-<p><strong>受診時のポイント：</strong> 「前に治した被せ物」など、普段の言葉で十分です。「感染」と言われたら、どこに起きているのか、どんな治療や注意が必要なのかを尋ねてください。</p>
-</details></details>
-<details id="neglected-teeth-no-judgment"><summary>It’s not too late to see a dentist, even after years away</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="neglected-teeth-no-judgment" data-situations="booking">
+<h3><span class="cr-title">It’s not too late to see a dentist, even after years away</span><span class="cr-ja" lang="ja">長く受診していなくても、今から歯科に相談できます</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Do not delay a visit out of embarrassment or fear of being lectured—the clinic is there to work forward from where things stand today.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 恥ずかしさや「怒られそう」という理由で受診を先延ばしにするのが一番もったいない。今の状態からできることを一緒に考える場なので、気負わず受診して大丈夫。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If you have avoided the dentist for years and your teeth are in bad shape, the dentist will be shocked or scold you.</p>
 <p><strong>What to know:</strong> Dentists routinely see people who have delayed care, including patients with extensive decay or gum disease. The first visit is a chance to understand what needs attention now and decide what can be treated in stages.</p>
-<p><strong>What you can do:</strong> Do not delay a visit out of embarrassment or fear of being lectured—the clinic is there to work forward from where things stand today.</p>
-<details lang="ja"><summary>日本語：長く受診していなくても、今から歯科に相談できます</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 何年も放置してひどい状態になった口の中を見せたら、歯科医師に呆れられたり怒られたりするに違いない。</p>
 <p><strong>実際は：</strong> 長く受診できず、虫歯や歯周病が進んだ方を診るのは、歯科医師にとって珍しいことではありません。最初の受診では、今どこから手をつけるか、何を段階的に進められるかを相談できます。</p>
-<p><strong>受診時のポイント：</strong> 恥ずかしさや「怒られそう」という理由で受診を先延ばしにするのが一番もったいない。今の状態からできることを一緒に考える場なので、気負わず受診して大丈夫。</p>
-</details></details>
-<details id="general-dentists-handle-cosmetic-care"><summary>You do not need a &#x27;cosmetic dentist&#x27; specialist in Japan for white fillings or ceramics</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="general-dentists-handle-cosmetic-care" data-situations="lost booking care">
+<h3><span class="cr-title">You do not need a &#x27;cosmetic dentist&#x27; specialist in Japan for white fillings or ceramics</span><span class="cr-ja" lang="ja">「審美歯科」と掲げていない一般歯科でも、白い詰め物やセラミックは相談できる</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> If you care about appearance, you can simply ask a regular neighborhood dental clinic about white resin or ceramic options rather than limiting your search to cosmetic-only clinics.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 見た目をきれいに治したい場合も、審美専門クリニックに限定して探す必要はなく、まずは一般歯科で白い詰め物やセラミックの選択肢を相談してみて問題ない。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If you want natural-looking white fillings, ceramic crowns, or whitening in Japan, you must find a clinic explicitly advertised as a &#x27;cosmetic dentistry specialist.&#x27;</p>
 <p><strong>What to know:</strong> Unlike countries with strict dental specialist separation, most neighborhood general dental clinics in Japan routinely offer ceramic restorations, whitening, and aesthetic repairs. In addition, small cavities can often be treated naturally using tooth-colored composite resin (CR) even under standard insurance.</p>
-<p><strong>What you can do:</strong> If you care about appearance, you can simply ask a regular neighborhood dental clinic about white resin or ceramic options rather than limiting your search to cosmetic-only clinics.</p>
-<details lang="ja"><summary>日本語：「審美歯科」と掲げていない一般歯科でも、白い詰め物やセラミックは相談できる</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 白い詰め物やセラミックの被せ物、ホワイトニングなどを希望する場合は、「審美歯科」を掲げる専門クリニックを探さなければならない。</p>
 <p><strong>実際は：</strong> 専門医制が厳格な国とは異なり、日本では「審美歯科」と大きく掲げていない一般的な町の歯科医院でも、セラミック治療やホワイトニングなどの審美的な処置に対応していることがほとんど。また、小さな虫歯であれば保険適用の白い樹脂（CR）でも自然に治せるケースが多い。</p>
-<p><strong>受診時のポイント：</strong> 見た目をきれいに治したい場合も、審美専門クリニックに限定して探す必要はなく、まずは一般歯科で白い詰め物やセラミックの選択肢を相談してみて問題ない。</p>
-</details></details>
-<details id="why-cavity-diagnoses-differ"><summary>Why one dentist or screening says &#x27;cavity&#x27; while another says &#x27;no treatment needed&#x27;</summary>
+</div></details>
+</article>
+<article class="cr-entry" id="why-cavity-diagnoses-differ" data-situations="pain booking care">
+<h3><span class="cr-title">Why one dentist or screening says &#x27;cavity&#x27; while another says &#x27;no treatment needed&#x27;</span><span class="cr-ja" lang="ja">歯医者や検診によって「虫歯あり／なし」の判定が違う理由</span></h3>
+<p class="cr-advice cr-en"><strong>What you can do:</strong> Do not immediately assume a different verdict means malpractice—if a dentist says no drilling is needed right now, ask whether it is a &#x27;watch and wait&#x27; early spot and how often to re-check it.</p>
+<p class="cr-advice" lang="ja"><strong>受診時のポイント：</strong> 判定が違ってもすぐに誤診と決めつけず、「削らず経過観察する初期虫歯なのか」を確認し、次にチェックする目安を聞いておくと安心。</p>
+<details><summary>Misconception &amp; reality <span lang="ja">／誤解と実態</span></summary>
 <p><strong>Common misconception:</strong> If a school/workplace checkup or a previous dentist said you have a cavity, and another dentist says you do not need treatment, one of them must have misdiagnosed you.</p>
 <p><strong>What to know:</strong> Early-stage cavities sit in a gray zone where treatment philosophies legitimately differ: some dentists prefer to drill early, while others monitor and manage them without drilling (preventive observation). In addition, mass screenings (school/workplace checkups) are designed to flag anything suspicious quickly under limited lighting, whereas clinic exams use bright lights, drying air, and X-rays to confirm whether active treatment is actually necessary.</p>
-<p><strong>What you can do:</strong> Do not immediately assume a different verdict means malpractice—if a dentist says no drilling is needed right now, ask whether it is a &#x27;watch and wait&#x27; early spot and how often to re-check it.</p>
-<details lang="ja"><summary>日本語：歯医者や検診によって「虫歯あり／なし」の判定が違う理由</summary>
+<div lang="ja">
 <p><strong>よくある誤解：</strong> 学校・職場検診や前の歯医者で「虫歯あり」と言われたのに、別の歯医者で「虫歯なし（治療不要）」と言われたなら、どちらかが誤診しているに違いない。</p>
 <p><strong>実際は：</strong> 初期の虫歯は「早めに削って治す」か「削らずに経過観察する」かで歯科医師の方針が分かれるグレーゾーンがある。また、学校や職場の集団検診は限られた照明・時間で疑わしい箇所を広く拾い上げるスクリーニングが目的であり、歯科医院での精密な診査（明るいライト・乾燥・レントゲン等）とは精度と目的が異なる。</p>
-<p><strong>受診時のポイント：</strong> 判定が違ってもすぐに誤診と決めつけず、「削らず経過観察する初期虫歯なのか」を確認し、次にチェックする目安を聞いておくと安心。</p>
-</details></details>
+</div></details>
+</article>
 <p class="fine"><a href="./api.json">Clinical guidance (JSON)</a> · <a href="./llms.txt">AI agent guide</a></p>
 </section>
 <details class="panel"><summary>Medical, insurance and visitor sources</summary><ul class="guide-list" id="sources"></ul></details>
@@ -1057,6 +1179,61 @@ function mode(which){
   $(button).setAttribute('aria-pressed',String(which===key));$(panel).hidden=which!==key;
  }
 }
+const clinicalCards=new Map([...document.querySelectorAll('.cr-entry')].map(card=>[card.id,card]));
+const filterButtons=[...$('crFilters').querySelectorAll('button')];
+function filterClinical(key){
+ for(const b of filterButtons)b.setAttribute('aria-pressed',String(b.dataset.filter===key));
+ let visible=0;
+ for(const card of clinicalCards.values()){
+   card.hidden=key!=='all'&&!card.dataset.situations.split(' ').includes(key);
+   if(!card.hidden)visible++;
+ }
+ $('crCount').textContent=visible+' of '+clinicalCards.size+' guides';
+}
+$('crFilters').hidden=false;$('crCount').hidden=false;filterClinical('all');
+for(const b of filterButtons)b.addEventListener('click',()=>filterClinical(b.dataset.filter));
+function revealClinical(id,focus){
+ const card=clinicalCards.get(id);
+ if(!card)return;
+ if(card.hidden)filterClinical('all');
+ card.querySelector('details').open=true;
+ if(focus){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'});}
+}
+if(location.hash)revealClinical(location.hash.slice(1),false);
+window.addEventListener('hashchange',()=>revealClinical(location.hash.slice(1),false));
+const baseRelated=['japanese-shoshin-revisit-definition','why-phone-quotes-cannot-be-exact','tooth-left-right-orientation'];
+const relatedByComplaint={
+ severe_toothache:['tooth-left-right-orientation','sunday-closures-and-holiday-clinics','why-phone-quotes-cannot-be-exact'],
+ sensitivity:['why-dentists-blow-air-on-teeth','tooth-left-right-orientation','dental-xray-limitations'],
+ lost_restoration:['dislodged-crown-or-filling-reality','everyday-vs-dental-terminology','why-phone-quotes-cannot-be-exact'],
+ gum_issue:['tooth-left-right-orientation','sunday-closures-and-holiday-clinics','scaling-before-cavity-treatment'],
+ injury:['sunday-closures-and-holiday-clinics','tooth-left-right-orientation','why-phone-quotes-cannot-be-exact']
+};
+const relatedByTopic={
+ denture:['denture-adjustment-wear-before-visit','longer-adjustments-mean-precision','dental-molds-not-stored-long-term'],
+ wisdom:['tooth-left-right-orientation','sunday-closures-and-holiday-clinics','why-phone-quotes-cannot-be-exact'],
+ after:['clinic-hopping-and-initial-adjustments','treatment-post-filling-pain','tooth-left-right-orientation'],
+ booking:baseRelated
+};
+let hasBuilt=false, relatedKey='';
+function renderRelated(v,u){
+ const urgent=['emergency','urgent_swallowing','urgent_infection'].includes(u.id);
+ $('crRelated').hidden=!hasBuilt;
+ $('crFind').hidden=!hasBuilt||urgent||v.complaint==='injury';
+ if(!hasBuilt){$('crRelatedList').replaceChildren();relatedKey='';return;}
+ const topic=$('guideTopic').value;
+ const specific=relatedByTopic[topic]??relatedByComplaint[v.complaint]??(v.pain==='severe'?relatedByComplaint.severe_toothache:baseRelated);
+ const ids=[...new Set(urgent?['sunday-closures-and-holiday-clinics','tooth-left-right-orientation',...specific]:specific)].slice(0,3);
+ if(ids.join('|')===relatedKey)return;
+ relatedKey=ids.join('|');
+ $('crRelatedList').replaceChildren(...ids.map(id=>{
+  const card=clinicalCards.get(id),li=node('li'),a=node('a',card.querySelector('.cr-title').textContent);
+  a.href='#'+id;
+  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();history.replaceState(null,'','#'+id);revealClinical(id,true);});
+  const japaneseTitle=node('small',card.querySelector('.cr-ja').textContent);japaneseTitle.lang='ja';li.append(a,japaneseTitle);return li;
+ }));
+}
+
 let lastNotice='',lastFocus=null,modalMode='intake';
 function render(){
  const v=br(),u=urgency(v);
@@ -1069,6 +1246,7 @@ function render(){
  $('stay').disabled=$('resident').checked;
  const text=japanese(v,u),call=callRequest(v,u);$('jp').textContent=text;$('callJP').textContent=call;$('bigJP').textContent=modalMode==='call'?call:text;
  renderGuide(v,u);
+ renderRelated(v,u);
  if(d.open)$('modalTitle').textContent=modalMode==='call'?rules.call_request_card.urgency_behavior[u.id].heading_ja:'歯科初診・問診サマリー';
  return {v,u,text,call};
 }
@@ -1076,14 +1254,14 @@ $('form').addEventListener('submit',e=>{e.preventDefault();});
 $('form').addEventListener('input',render);
 $('form').addEventListener('change',render);
 $('build').addEventListener('click',()=>{
- render();mode('guide');$('output').focus({preventScroll:true});$('output').scrollIntoView({block:'start'});
+ hasBuilt=true;const {v,u}=render();mode(['emergency','urgent_swallowing','urgent_infection'].includes(u.id)||v.complaint==='injury'?'guide':'intake');$('output').focus({preventScroll:true});$('output').scrollIntoView({block:'start'});
 });
 const d=$('dialog');
 for(const [id,kind] of [['show','intake'],['expand','intake'],['expandCall','call']])$(id).addEventListener('click',()=>{lastFocus=document.activeElement;modalMode=kind;$('bigStatus').textContent='';$('copyBig').textContent=kind==='call'?'Copy call request':'Copy Japanese';const {u}=render();$('modalTitle').textContent=kind==='call'?rules.call_request_card.urgency_behavior[u.id].heading_ja:'歯科初診・問診サマリー';d.showModal();});
 d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();d.close();});
 d.addEventListener('close',()=>lastFocus?.focus());
 $('clear').addEventListener('click',()=>{
- $('form').reset();$('copyStatus').textContent='';$('callStatus').textContent='';$('bigStatus').textContent='';mode('guide');
+ hasBuilt=false;$('form').reset();$('copyStatus').textContent='';$('callStatus').textContent='';$('bigStatus').textContent='';mode('guide');
  render();$('complaint').focus();
 });
 for(const [id,next] of [['openGuide','guide'],['openCard','intake'],['openCall','call']])$(id).addEventListener('click',()=>mode(next));
@@ -1111,7 +1289,7 @@ $('copyBig').addEventListener('click',()=>copy($('bigStatus'),$('bigJP'),modalMo
 $('viewRules').textContent=JSON.stringify(rules,null,2);
 for(const s of Object.values(rules.sources)){const li=node('li');li.append(external(s.label,s.url));$('sources').append(li);}
 $('form').reset();render();
-window.addEventListener('pageshow',e=>{if(e.persisted){$('form').reset();render();}});
+window.addEventListener('pageshow',e=>{if(e.persisted){hasBuilt=false;$('form').reset();render();}});
 })();
 
 </script>
