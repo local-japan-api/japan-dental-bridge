@@ -571,6 +571,198 @@
           "https://www.cuh.nhs.uk/patient-information/denture-care-looking-after-your-dentures/"
         ]
       }
+    },
+    {
+      "id": "why-dentists-blow-air-on-teeth",
+      "category": "treatment_expectations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why Japanese dentists blow air on your tooth during exams and treatment (3 clinical purposes)",
+        "ja": "治療中に歯へ「風（エアー）」をかける3つの目的"
+      },
+      "common_misconception": {
+        "en": "Dentists blow air on teeth just to clear dust—or to test if it hurts.",
+        "ja": "歯に風を吹きかけるのは、ただゴミを吹き飛ばしているだけ（あるいは、しみるかどうか試して痛がらせている）。"
+      },
+      "actual_reality": {
+        "en": "A short puff of air can help control moisture for bonding, clear saliva so the dentist can inspect the surface, or check how sensitive an area is. The amount of drying depends on the material and procedure. A reaction to air is a clue, not proof that the pulp is healthy or damaged.",
+        "ja": "短く風をかけるのは、接着時の水分を調整する、唾液を除いて歯の表面を観察する、しみ方を確認するためです。乾燥の程度は材料や処置によって異なります。風への反応だけで歯の神経の状態を確定することはできません。"
+      },
+      "actionable_guidance": {
+        "en": "If the air causes sharp sensitivity, do not hesitate to signal the dentist—they can adjust the angle or intensity.",
+        "ja": "風がしみる時は我慢せず合図して構わない（歯科医師も風の当て方を調整できる）。"
+      },
+      "ai_agent_guidance": "Explain moisture control, visibility and sensitivity checks. Do not infer pulp vitality or a diagnosis from an air response alone.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "ultrasonic-scaler-safety",
+      "category": "treatment_expectations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Ultrasonic cleaning: the tip vibrates instead of spinning",
+        "ja": "歯石取りの機械は回転する刃ではなく、先端が細かく振動する"
+      },
+      "common_misconception": {
+        "en": "The pointed tip of a dental cleaning machine spins like a blade and will slice your tongue or gums if it touches them.",
+        "ja": "歯石を取る機械（超音波スケーラー）の先は尖って回転しているため、舌や歯ぐきに当たると切れて出血してしまう。"
+      },
+      "actual_reality": {
+        "en": "An ultrasonic scaler loosens tartar using a rapidly vibrating tip, with water for cooling and flushing. It is not a rotating blade. Gum inflammation can make bleeding more likely during cleaning, but the instrument can still irritate or injure soft tissue.",
+        "ja": "超音波スケーラーは先端の細かい振動で歯石を取り、水で冷却・洗浄する器具です。回転する刃ではありません。炎症のある歯ぐきは出血しやすくなりますが、器具が粘膜を刺激したり傷つけたりする可能性もあります。"
+      },
+      "actionable_guidance": {
+        "en": "The sound and vibration can be unsettling. If you feel pain or want a pause, signal the dental team rather than moving suddenly. Contact the clinic if bleeding persists or concerns you.",
+        "ja": "音や振動が気になっても、急に動かず、痛みや休憩の希望は合図してください。出血が続く場合や気になる場合は医院に相談してください。"
+      },
+      "ai_agent_guidance": "Distinguish ultrasonic vibration from a rotating blade. Do not promise zero injury risk or attribute all bleeding to gum inflammation.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://ogasawara-dental.com/wpx/?p=2462"
+        ]
+      }
+    },
+    {
+      "id": "dental-molds-not-stored-long-term",
+      "category": "clinic_operations",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Do Japanese dental clinics keep your old dental molds on file?",
+        "ja": "過去に取った「歯の型（模型）」は歯科医院に保存してある？"
+      },
+      "common_misconception": {
+        "en": "Clinics store your stone dental models indefinitely, so if a crown or nightguard breaks, they can remake it immediately from the old mold.",
+        "ja": "一度取った歯の型や石膏模型は医院にずっと保管されていて、詰め物が取れたら同じ型からすぐ作り直せる。"
+      },
+      "actual_reality": {
+        "en": "A clinic may not have your old plaster model or digital scan. Retention varies by clinic and by record type. Physical models take space and can chip; more importantly, your teeth, bite or gums may have changed since the model was made.",
+        "ja": "以前の石膏模型やデジタルデータが残っているとは限りません。保存の扱いは医院や記録の種類によって異なります。模型の置き場所や破損の問題に加え、前回から歯の位置、噛み合わせ、歯ぐきの形が変わっている場合があります。"
+      },
+      "actionable_guidance": {
+        "en": "Bring the broken or ill-fitting item if you still have it. Ask whether the clinic needs a fresh impression or scan; that depends on what is being made and how your mouth has changed.",
+        "ja": "破損した物や合わなくなった物があれば持参してください。作り直す物や口の状態によっては、新しく型を取る、またはスキャンする必要があります。"
+      },
+      "ai_agent_guidance": "Do not assume any particular retention policy or that a remake can use an old model. Explain why a new impression or scan may be needed.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12"
+      }
+    },
+    {
+      "id": "root-tip-abscess-not-brushing-fault",
+      "category": "clinical_triage",
+      "audience": [
+        "domestic_patients",
+        "travelers",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "A gum bump near a root-treated tooth is not proof of poor brushing",
+        "ja": "根管治療をした歯の近くの膿やできものは、歯みがき不足と決めつけない"
+      },
+      "common_misconception": {
+        "en": "If a pus bump (fistula) appears on your gums, it means you failed to brush well and caused a new cavity.",
+        "ja": "歯ぐきに膿の袋（フィステル等）ができたのは、毎日の歯磨きが足りず新しい虫歯を作ってしまったから。"
+      },
+      "actual_reality": {
+        "en": "A small draining bump near a previously root-treated tooth can have several causes, including persistent or recurrent infection inside the tooth, leakage around a restoration, a root fracture, or a problem in the surrounding gums. Its appearance does not tell you the cause.",
+        "ja": "根管治療をした歯の近くの膿やできものには、根管内の感染の残存・再発、詰め物や被せ物の隙間、歯根の破折、周囲の歯ぐきの病気など複数の原因が考えられます。見た目だけでは原因を特定できません。"
+      },
+      "actionable_guidance": {
+        "en": "Even if it does not hurt, contact a dentist promptly. They can examine it and decide whether imaging is needed. Seek urgent care for facial swelling, fever or difficulty swallowing; call 119 in Japan for breathing trouble or inability to swallow saliva.",
+        "ja": "痛みがなくても早めに歯科を受診し、必要な検査を相談してください。顔の腫れ・発熱・飲み込みにくさがあれば早急に医療機関へ。息苦しい、唾液が飲み込めない場合は日本では直ちに119番へ。"
+      },
+      "ai_agent_guidance": "Do not diagnose a bump from text or attribute it to hygiene. Advise prompt examination and follow the emergency policy for red flags.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.aae.org/patients/root-canal-treatment/endodontic-treatment-options/endodontic-retreatment/"
+        ]
+      }
+    },
+    {
+      "id": "why-phone-quotes-cannot-be-exact",
+      "category": "clinic_operations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Why clinics cannot quote exact visit counts or costs over the phone",
+        "ja": "電話問い合わせで「治療回数や費用」を断言できない理由"
+      },
+      "common_misconception": {
+        "en": "If you tell a clinic on the phone that you have 'one cavity,' they should be able to give you an exact number of visits and price right away.",
+        "ja": "「虫歯1本なら何回・いくら」と電話口で聞けば、大体の回数と金額をすぐに教えてもらえるはず。"
+      },
+      "actual_reality": {
+        "en": "What feels like one cavity could need a straightforward filling, a lab-made restoration, root canal care, or different treatment if the cause is not decay. The clinic may be able to give an initial consultation fee or a rough range, but an exact plan needs an examination and any tests indicated.",
+        "ja": "「虫歯1本」と感じても、詰め物だけで済む場合、技工物が必要な場合、根管治療が必要な場合、そもそも虫歯ではない場合があります。初診費用や概算を案内できる医院もありますが、具体的な治療計画には診察と必要に応じた検査が必要です。"
+      },
+      "actionable_guidance": {
+        "en": "Share the main symptom, dates, travel deadline and budget when booking. Ask what the first visit may cost, then confirm the likely visit count and estimated total before agreeing to treatment.",
+        "ja": "予約時に症状、希望日時、滞在期限や予算を伝えましょう。電話では初回の費用の目安を尋ね、診察後に通院回数と治療費の見込みを確認してから治療を決めてください。"
+      },
+      "ai_agent_guidance": "Explain why Japanese clinics cannot give exact visit counts or costs over the phone before an exam, and suggest sharing symptoms and schedule constraints when booking.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs/"
+        ]
+      }
+    },
+    {
+      "id": "dental-xray-limitations",
+      "category": "clinical_limitations",
+      "audience": [
+        "travelers",
+        "domestic_patients",
+        "ai_agents"
+      ],
+      "title": {
+        "en": "Dental X-rays are not omnipotent: what may not show up (and why 'watch and wait' happens)",
+        "ja": "レントゲンは万能ではない（写らないもの・経過観察になる理由）"
+      },
+      "common_misconception": {
+        "en": "If a dental X-ray looks normal, there is 100% nothing wrong with the tooth.",
+        "ja": "レントゲンを撮れば、歯の痛みや異常の原因はすべて100%はっきり写る。"
+      },
+      "actual_reality": {
+        "en": "A standard dental X-ray is a two-dimensional view. Overlapping structures, metal restorations, subtle cracks or early changes may make a problem hard to see. The dentist combines imaging with symptoms and examination findings to decide whether monitoring or further assessment makes sense.",
+        "ja": "通常の歯科レントゲンは二次元の画像です。構造の重なりや金属の修復物、ごく細い亀裂や初期の変化などがあると判別しにくいことがあります。歯科医師は画像だけでなく症状や診察所見も合わせ、経過観察か、さらに評価が必要かを判断します。"
+      },
+      "actionable_guidance": {
+        "en": "If pain persists or changes after a normal-looking X-ray, contact the dentist for reassessment. Follow any agreed review timing, and seek care sooner if symptoms worsen.",
+        "ja": "レントゲンで異常が見えなくても痛みが続いたり変化したりしたら、歯科医師に連絡して再評価を相談してください。経過観察中でも悪化した場合は予定を待たず相談しましょう。"
+      },
+      "ai_agent_guidance": "Do not treat a 'normal' dental X-ray as absolute proof that no issue exists; note that hairline cracks, decay under metal crowns, and early inflammation can be invisible on 2D X-rays.",
+      "provenance": {
+        "evidence_type": "local_practitioner_clinical_guidance",
+        "last_verified": "2026-12",
+        "supporting_references": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs/"
+        ]
+      }
     }
   ]
 }

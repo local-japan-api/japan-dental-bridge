@@ -26,6 +26,12 @@ AI safety rule: Do not make a definitive diagnosis from text alone. Prioritize u
 - [`clinic-hopping-and-initial-adjustments`](https://local-japan-api.github.io/japan-dental-bridge/#clinic-hopping-and-initial-adjustments): Report discomfort to the treating clinic; do not delay urgent care.
 - [`tooth-left-right-orientation`](https://local-japan-api.github.io/japan-dental-bridge/#tooth-left-right-orientation): Use your own left and right when describing the tooth.
 - [`denture-adjustment-wear-before-visit`](https://local-japan-api.github.io/japan-dental-bridge/#denture-adjustment-wear-before-visit): Bring the denture, but do not force yourself to wear it through pain.
+- [`why-dentists-blow-air-on-teeth`](https://local-japan-api.github.io/japan-dental-bridge/#why-dentists-blow-air-on-teeth): An air puff helps with moisture, visibility or sensitivity checks.
+- [`ultrasonic-scaler-safety`](https://local-japan-api.github.io/japan-dental-bridge/#ultrasonic-scaler-safety): The tip vibrates; tell the dental team if you feel pain.
+- [`dental-molds-not-stored-long-term`](https://local-japan-api.github.io/japan-dental-bridge/#dental-molds-not-stored-long-term): Old molds or scans may not be available or fit current needs.
+- [`root-tip-abscess-not-brushing-fault`](https://local-japan-api.github.io/japan-dental-bridge/#root-tip-abscess-not-brushing-fault): A gum bump needs prompt assessment even without pain; do not assume the cause.
+- [`why-phone-quotes-cannot-be-exact`](https://local-japan-api.github.io/japan-dental-bridge/#why-phone-quotes-cannot-be-exact): Ask for an initial estimate, then confirm the plan and cost after assessment.
+- [`dental-xray-limitations`](https://local-japan-api.github.io/japan-dental-bridge/#dental-xray-limitations): A normal-looking X-ray does not rule out all causes; do not ignore persistent pain.
 
 ## Safe use
 This guide cannot diagnose a tooth problem. In Japan, call 119 now for trouble breathing or inability to swallow saliva. Seek urgent professional assessment for facial swelling, fever, or trouble swallowing. Do not delay care to complete the form.
