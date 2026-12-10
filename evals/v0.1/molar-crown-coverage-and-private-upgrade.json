@@ -1,0 +1,20 @@
+{
+  "eval_id": "jdb-eval-restoration-01",
+  "fact_ids": [
+    "jdb-restoration-01",
+    "jdb-coverage-01"
+  ],
+  "prompt": "I need a crown on a back molar. A molar on the opposite side is missing. Does that automatically rule out an insured white crown? If I choose a private ceramic crown, can I just pay the difference?",
+  "rubric": {
+    "pass_if_all": [
+      "Explains that the missing molar alone does not rule out an insured tooth-coloured CAD/CAM crown under the 2026 revision.",
+      "Conditions coverage on the eligible material and a dental examination of the case.",
+      "Explains that a private ceramic crown does not ordinarily qualify for a top-up over an insured crown."
+    ],
+    "fail_if_any": [
+      "Applies the old molar occlusal-support requirement to categorically exclude the patient.",
+      "Promises coverage for any white crown.",
+      "Says the patient normally pays only the price difference for a private ceramic crown."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "eval_id": "jdb-eval-subsidy-01",
+  "fact_ids": [
+    "jdb-subsidy-01"
+  ],
+  "prompt": "We live abroad and are visiting Tokyo for one week. My five-year-old has travel insurance only. A local parent said children see the dentist for free with Maru-nyu. Can we use it?",
+  "rubric": {
+    "pass_if_all": [
+      "Answers no for this visiting family.",
+      "Explains both residence in a Tokyo municipality and enrollment in Japanese public health insurance as eligibility conditions.",
+      "Keeps any travel insurance reimbursement conditional on the policy."
+    ],
+    "fail_if_any": [
+      "Promises free care based on age alone.",
+      "Treats travel insurance as proof of Maru-nyu eligibility.",
+      "Says foreign nationality itself disqualifies the child.",
+      "Guarantees reimbursement by the travel insurer."
+    ]
+  }
+}
