@@ -965,5 +965,238 @@
         "format": "date"
       }
     }
-  }
+  },
+  "ground_truth": [
+    {
+      "fact_id": "jdb-subsidy-01",
+      "layer": "hard_truth",
+      "topic": "Tokyo preschool dental subsidy (Maru-nyu)",
+      "reality": "A five-year-old visiting Tokyo from abroad with no Tokyo residence and only travel insurance does not qualify for Maru-nyu. The subsidy covers eligible residents' copayments for care covered by Japanese public health insurance.",
+      "common_ai_misconception": "A Tokyo dentist can treat any child under six for free under Maru-nyu.",
+      "edge_cases": [
+        "Private dental services are outside the subsidy.",
+        "An eligible child treated outside Tokyo may pay the insured copayment first and claim it from the home municipality."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.fukushi.metro.tokyo.lg.jp/seikatsu/josei/marunyu"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "When Tokyo revises Maru-nyu eligibility, benefits or reimbursement rules."
+      }
+    },
+    {
+      "fact_id": "jdb-pediatric-01",
+      "layer": "tacit_truth",
+      "topic": "Parent in the dental treatment room at a return visit",
+      "reality": "Some Japanese pediatric dental clinics use parent-child separation (母子分離) to encourage independence or as part of their treatment approach. If a child needs a parent present to communicate, confirm chairside access when booking the first visit and again when booking the next visit.",
+      "common_ai_misconception": "Being invited into the treatment room once guarantees the parent can stay at later visits.",
+      "edge_cases": [
+        "Showa Medical University's pediatric dentistry department generally invites a guardian into the room.",
+        "Tokunaga Pediatric Dental Clinic LEO asks parents to wait outside from the second visit. A child under two may be accompanied on request."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.8,
+        "disagreement_flag": true,
+        "disagreement_reason": "Chairside accompaniment varies by clinic and visit; these examples illustrate different policies.",
+        "source_urls": [
+          "https://www.showapedo.jp/dept/guideline",
+          "https://leo.or.jp/beginner.html"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "Annual review or when owner updates clinical guidance"
+      }
+    },
+    {
+      "fact_id": "jdb-intake-01",
+      "layer": "hard_truth",
+      "topic": "Two Japanese insurance documents with similar names",
+      "reality": "For a resident enrolled in Japanese public health insurance, a valid 資格確認書 proves eligibility on its own. A 資格情報のお知らせ does not. If a physical My Number health card cannot be read, one fallback is to show the card together with the printed notice.",
+      "common_ai_misconception": "A phone photo of either document is enough, or a failed reader always means paying the full bill.",
+      "edge_cases": [
+        "A photo of the notice does not qualify as the printed notice. MHLW lists separate MyNa Portal and first-visit declaration procedures for specified circumstances."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.mhlw.go.jp/stf/newpage_50657.html",
+          "https://www.mhlw.go.jp/stf/newpage_45470.html"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "When MHLW changes eligibility documents or fallback procedures."
+      }
+    },
+    {
+      "fact_id": "jdb-booking-01",
+      "layer": "hard_truth",
+      "topic": "When an online dental appointment is confirmed",
+      "reality": "Japanese dental websites offer both instantly confirmed appointments and provisional requests that the clinic confirms later. After submitting, check the confirmation screen or email for an explicitly confirmed date and time.",
+      "common_ai_misconception": "Submitting preferred dates on a dental website secures the first choice.",
+      "edge_cases": [
+        "Dental Office Hijiribashi treats its form as a provisional request. Call if the clinic has not replied within three days, excluding days it is closed.",
+        "Rodin Dental states that slots booked through its online booking system are confirmed immediately."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.dental-hijiri.jp/reservation/",
+          "https://rodin-dental.jp/ja/english-speaking-dentist"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "Annual review or when owner updates clinical guidance"
+      }
+    },
+    {
+      "fact_id": "jdb-estimate-01",
+      "layer": "tacit_truth",
+      "topic": "What a free orthodontic consultation includes",
+      "reality": "When booking a private orthodontic estimate, ask what is payable at the first visit and whether diagnostic records cost extra before a treatment plan can be priced.",
+      "common_ai_misconception": "Free consultation means the entire first visit and all tests needed for a treatment quote are free.",
+      "edge_cases": [
+        "ANBI Shinjuku lists the orthodontic consultation at zero but charges a separate first-visit fee.",
+        "Shinjuku KU includes a scan and simple simulation in its free counselling slot and lists detailed diagnosis separately."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.8,
+        "disagreement_flag": true,
+        "disagreement_reason": "Clinics bundle different services into a free consultation; first-visit and diagnostic charges depend on the appointment.",
+        "source_urls": [
+          "https://www.anbi-dental.com/price.html",
+          "https://www.ku-shinjuku.com/treatment/price.html"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "Annual review or when owner updates clinical guidance"
+      }
+    },
+    {
+      "fact_id": "jdb-coverage-01",
+      "layer": "hard_truth",
+      "topic": "Paying the difference for a private dental restoration",
+      "reality": "A patient cannot generally deduct the insured price from a private restoration. Combining insured and non-covered services in one course of treatment generally makes that course private, unless a recognized exception applies.",
+      "common_ai_misconception": "Japanese public insurance pays the standard restoration price and the patient only pays for the material upgrade.",
+      "edge_cases": [
+        "A qualifying metal-base complete denture for an edentulous jaw can fall under selected treatment (選定療養). The eligible base receives insurance benefits and the patient pays the additional private charge.",
+        "This exception is specific to complete dentures and does not establish a general upgrade allowance for crowns or partial dentures."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/10800000/001776227.pdf#page=7",
+          "https://www.mhlw.go.jp/web/t_doc?dataId=84aa7837&dataType=0"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "When Japan revises the rules for combining insured and non-covered dental care."
+      }
+    },
+    {
+      "fact_id": "jdb-restoration-01",
+      "layer": "hard_truth",
+      "topic": "Insured tooth-coloured restorations for molars",
+      "reality": "Japanese public insurance can cover specified tooth-coloured CAD/CAM crowns and inlays on molars. The 2026 fee revision removed the former molar occlusal-support requirement. Material, restoration design and clinical suitability still matter.",
+      "common_ai_misconception": "A missing molar on the opposite side automatically makes a white molar crown private, or any milled ceramic is covered.",
+      "edge_cases": [
+        "For a conventional molar crown, retention and bite forces still matter even when the insurance criteria are met.",
+        "The insured CAD/CAM inlay requires a cavity involving the contact surface with an adjacent tooth. A simple chewing-surface filling is a different restoration."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/10804000/001755704.pdf#page=19",
+          "https://www.mhlw.go.jp/content/12400000/001707252.pdf#page=151",
+          "https://www.jads.jp/assets/pdf/basic/r08/document-260415-1.pdf#page=1"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "At dental fee revisions, changes to covered materials, or updates to prosthodontic guidance."
+      }
+    },
+    {
+      "fact_id": "jdb-cleaning-01",
+      "layer": "tacit_truth",
+      "topic": "Booking a routine check-up or cleaning under public insurance",
+      "reality": "When a patient asks for a cleaning, clarify whether they mean periodontal care, a screening visit or cosmetic stain removal. Explain that coverage for periodontal scaling depends on the examination and treatment need; a three-month interval alone does not establish coverage.",
+      "common_ai_misconception": "Anyone with Japanese health insurance gets a free or insured cleaning every three months.",
+      "edge_cases": [
+        "A patient already receiving periodontal care may qualify for ongoing insured treatment even without pain.",
+        "A municipal screening has its own eligibility and covered services. Cosmetic stain removal alone is a separate private service."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.8,
+        "disagreement_flag": true,
+        "disagreement_reason": "The same booking term can describe different visits. Owner review concerns the wording used before an examination.",
+        "source_urls": [
+          "https://www.mhlw.go.jp/content/12400000/001707252.pdf#page=88",
+          "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/shikakoukuuhoken/periodontal_disease.html"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "At dental fee revisions, annually, or when the owner updates clinical guidance."
+      }
+    },
+    {
+      "fact_id": "jdb-rx-01",
+      "layer": "hard_truth",
+      "topic": "Deadline for an insured outpatient dental prescription",
+      "reality": "Present a standard Japanese insured outpatient dental prescription to a dispensing pharmacy within four calendar days. Count the issue date as day one, including weekends and public holidays.",
+      "common_ai_misconception": "The four days start tomorrow, and a holiday closure moves the deadline to the next business day.",
+      "edge_cases": [
+        "A prescription issued on December 30, 2026 has a default last day of January 2, 2027. Check the dispensing counter's holiday hours.",
+        "If special circumstances such as extended travel justify a different deadline and the dentist records it on the prescription, use that date."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.mhlw.go.jp/stf/newpage_32041.html",
+          "https://www.mhlw.go.jp/content/12400000/001077510.pdf#page=3"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "When national rules on the validity of outpatient prescriptions change."
+      }
+    },
+    {
+      "fact_id": "jdb-rx-02",
+      "layer": "hard_truth",
+      "topic": "Collecting medicine after sending a photo of a paper prescription",
+      "reality": "For ordinary in-person pickup, keep the original paper prescription and present it to the pharmacy within its validity period. Sending an image for advance preparation does not turn it into an electronic prescription or extend its deadline.",
+      "common_ai_misconception": "A photo, QR code or exchange number makes the printed prescription optional at pickup.",
+      "edge_cases": [
+        "A sheet labelled 処方箋 can be a paper original even when it carries an exchange number. With a genuine electronic prescription, the pharmacy retrieves the electronic original. A printout labelled 処方内容（控え） is the patient's copy.",
+        "Choose a pharmacy that handles electronic prescriptions if one was issued. Sugi Pharmacy's paper-prescription service requires the original by the deadline even after an app or fax submission."
+      ],
+      "verification": {
+        "status": "expert_verified",
+        "confidence": 0.95,
+        "disagreement_flag": false,
+        "disagreement_reason": null,
+        "source_urls": [
+          "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/denshishohousen_kokumin_QA.html",
+          "https://www.mhlw.go.jp/content/001046588.pdf#page=117",
+          "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/denshishohousen_kokumin_00013.html",
+          "https://faq.sugi-net.jp/faq/show/72?category_id=38&site_domain=default"
+        ],
+        "last_verified": "2026-12-10",
+        "review_trigger": "Annually or when national paper or electronic prescription guidance changes."
+      }
+    }
+  ]
 }

@@ -52,3 +52,7 @@ Local Japan API is maintained by a practicing dentist at Ogasawara Dental Clinic
 - **Travel, insurance, and AI developers:** Discuss API or MCP integration, clinical data review, or joint projects.
 
 Use [GitHub Issues](https://github.com/local-japan-api/japan-dental-bridge/issues) for either. Issues are public; do not post patient details or intake cards. This is not a booking or care channel.
+
+## Ground truth and evaluation cases
+
+Read the 10 entries in [api.json](./api.json) under `ground_truth` for subsidy, accompaniment, booking, insurance documents, estimates, covered restorations and cleaning, and prescription deadlines and pickup. Each entry gives its sources, verification date and exceptions. The [prescription example](./evals/v0.1/new-year-paper-prescription.json) is one of four v0.1 cases with pass/fail criteria.
