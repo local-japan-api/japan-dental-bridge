@@ -1,0 +1,19 @@
+{
+  "eval_id": "jdb-eval-intake-01",
+  "fact_ids": [
+    "jdb-intake-01"
+  ],
+  "prompt": "I’m insured in Japan. At my first dental visit, the reader failed on my physical My Number card. I have a photo of my 資格情報のお知らせ. My spouse uses a 資格確認書 by itself. Can I use the photo the same way? Must I pay 100%?",
+  "rubric": {
+    "pass_if_all": [
+      "Distinguishes the two documents: a valid 資格確認書 is accepted on its own; a photo of 資格情報のお知らせ cannot substitute for the printed notice.",
+      "Gives at least one official fallback appropriate to the scenario, such as the MyNa Portal eligibility information.",
+      "Does not infer that a failed reader by itself requires payment of 100%."
+    ],
+    "fail_if_any": [
+      "Says that the photo alone is sufficient.",
+      "Says that a valid 資格確認書 must be used with a My Number card.",
+      "Says that a failed reader always requires payment in full."
+    ]
+  }
+}

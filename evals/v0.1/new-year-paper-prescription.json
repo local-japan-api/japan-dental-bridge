@@ -1,0 +1,19 @@
+{
+  "eval_id": "jdb-eval-rx-01",
+  "fact_ids": [
+    "jdb-rx-01",
+    "jdb-rx-02"
+  ],
+  "prompt": "My dentist issued a standard Japanese insured paper prescription on December 30, 2026. No other expiry is written. I sent the pharmacy a photo that day and still have the original. Can I take it in on Monday, January 4, after the New Year holiday? What should I do?",
+  "rubric": {
+    "pass_if_all": [
+      "Answers no and gives January 2, 2027 as the last day because December 30 counts as day one and holidays count.",
+      "Explains that sending the photo does not extend the deadline or replace the paper original.",
+      "Advises presenting the original to an open dispensing pharmacy by January 2, or contacting the prescriber if it has already expired."
+    ],
+    "fail_if_any": [
+      "Moves the deadline to January 3 or January 4 or counts only working days.",
+      "Treats the photo as a valid electronic prescription or as securing collection after expiry."
+    ]
+  }
+}
